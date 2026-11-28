@@ -70,7 +70,6 @@ export const DOWNLOAD_LINKS: Record<string, string> = {
   'autodesk-3ds-max-2027': 'https://drive.google.com/drive/folders/1HcPHfbBfsBrf3pjgPAgMuTPSd1ML2QY5?usp=drive_link',
   '3ds-max-2027': 'https://drive.google.com/drive/folders/1HcPHfbBfsBrf3pjgPAgMuTPSd1ML2QY5?usp=drive_link',
   'altoqi-visus-2026': 'https://drive.google.com/drive/folders/1iB-8pJlcggopLS6QUQvee9Ef_SKgrvM2?usp=drive_link',
-  'cypecad-2027': 'https://drive.google.com/drive/folders/1wp0tXGCwPnHHyX2n9oGhvsenjqJwwfgN?usp=drive_link',
   'archicad-28-bra': 'https://drive.google.com/drive/folders/1CPZBdp7KedWZ4o1shFUuPp0_Kx4SoebD?usp=drive_link',
   'archicad-28-bra-macos': 'https://drive.google.com/drive/folders/1iSHpnN8HyBs6Zi1xWZO2joJCY3aUHhM1?usp=sharing',
   'archicad-28': 'https://drive.google.com/drive/folders/1CPZBdp7KedWZ4o1shFUuPp0_Kx4SoebD?usp=drive_link',

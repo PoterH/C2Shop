@@ -49,7 +49,7 @@ const ABOUT: Record<string, Section> = {
   },
   cype_2026: {
     title: 'O que está incluso no CYPE Completo',
-    intro: 'Nas três versões (**2027.a, 2026.a e 2025.d**) você recebe a suíte **CYPE completa**, com todos os módulos ativos:',
+    intro: 'Nas duas versões (**2026.a e 2025.d**) você recebe a suíte **CYPE completa**, com todos os módulos ativos:',
     items: [
       '**Programas inclusos:** **CYPECAD** (concreto armado, protendido, lajes, vigas, pilares e fundações), **CYPE 3D** (estruturas metálicas, de madeira e alumínio), **CYPETHERM** (análise térmica e energética), **Arquimedes** (orçamentos), Gerador de Preços e módulos de instalações prediais, muros de arrimo, entre outros.',
       '**Suporte por máquina:** em todas as versões, o suporte técnico atende uma máquina por vez, dentro do período de suporte.',
@@ -88,8 +88,7 @@ const EDITIONS: Record<string, Section> = {
     title: 'Como escolher a versão do CYPE',
     intro: 'Todas incluem CYPECAD, CYPE 3D, CYPETHERM, Arquimedes e os demais módulos:',
     items: [
-      '**CYPE 2027.a (todos os idiomas):** a edição mais avançada da nossa oferta. Instalação em **apenas uma máquina**.',
-      '**CYPE 2026.a (Português Brasil):** disponível somente em PT-BR, com instalação permitida em várias máquinas.',
+      '**CYPE 2026.a (Português Brasil):** a versão mais recente da nossa oferta, em PT-BR, com instalação permitida em várias máquinas.',
       '**CYPE 2025.d (todos os idiomas):** português, espanhol, inglês, francês e outros, com instalação permitida em várias máquinas.',
     ],
   },

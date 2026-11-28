@@ -57,6 +57,8 @@ export interface LicenseOption {
   imageUrl?: string;
   gallery?: string[];
   driveUrl?: string;
+  /** Selected first on the product page instead of the cheapest option. */
+  featured?: boolean;
   /** Shown to the buyer whenever this option is selected (product page, cart and checkout). */
   warning?: string;
 }
@@ -949,22 +951,35 @@ export const products: Product[] = [
   },
   {
     id: 'cype_2026',
-    keywords: ['cype', 'cypecad', 'cype 2027', 'cype3d', 'cypetherm', 'arquimedes', 'engenharia', 'arquitetura', 'estrutural', 'bim'],
+    keywords: ['cype', 'cypecad', 'cype 2026', 'cype3d', 'cypetherm', 'arquimedes', 'engenharia', 'arquitetura', 'estrutural', 'bim'],
     slug: 'cypecad-2026',
     name: 'CYPE (Completo)',
     category: 'Engenharia e Arquitetura',
     compatibility: 'Windows',
-    version: '2025.d, 2026.a e 2027.a (64-bits)',
-    description: "CYPE Completo 2027.a com todos os módulos e todos os idiomas: a edição mais avançada da nossa oferta. Consulte as diferenças de instalação entre 2027.a, 2026.a e 2025.d.",
-    longDescription: "O CYPE Completo reúne CYPECAD, CYPE 3D, CYPETHERM, Arquimedes, Gerador de Preços e os demais módulos para cálculo estrutural e instalações. A versão 2027.a é a edição mais avançada da nossa oferta, superior às versões anteriores, com todos os módulos e disponibilidade em todos os idiomas. A versão 2025.d também está disponível em todos os idiomas; a versão 2026.a está disponível em Português Brasil (PT-BR). Instalação por versão: a edição 2027.a permite instalação em apenas uma máquina. As edições 2025.d e 2026.a permitem instalação em várias máquinas. Em todas as versões, nosso suporte técnico atende somente uma máquina por vez, dentro do período de suporte contratado.",
+    version: '2026.a e 2025.d (64-bits)',
+    description: "CYPE Completo 2026.a em Português Brasil, com todos os módulos e instalação em várias máquinas. Também disponível na versão 2025.d, em todos os idiomas.",
+    longDescription: "O CYPE Completo reúne CYPECAD, CYPE 3D, CYPETHERM, Arquimedes, Gerador de Preços e os demais módulos para cálculo estrutural e instalações. A versão 2026.a é a mais recente da nossa oferta, em Português Brasil (PT-BR), com todos os módulos e instalação permitida em várias máquinas. A versão 2025.d continua disponível para quem precisa de outros idiomas, também com instalação em várias máquinas. Em todas as versões, nosso suporte técnico atende somente uma máquina por vez, dentro do período de suporte contratado.",
     price: 247.90,
     originalPrice: 378.90,
     checkoutUrl: 'https://pay.cakto.com.br/xzemgyx',
-    imageUrl: "/images/products/cype_2026-card-72-20261112.webp",
+    imageUrl: "/images/products/cype_2026-card-71-20261112.webp",
     ean13: '8388917943811',
     mpn: 'CYP-FULL-BR2026-C2',
-    gallery: ["/images/products/cype_2026-card-72-20261112.webp"],
+    gallery: ["/images/products/cype_2026-card-71-20261112.webp"],
     licenseOptions: [
+      {
+        quantity: 20261,
+        label: 'Windows - 2026.a (Português Brasil)',
+        platform: 'Windows',
+        year: '2026.a',
+        price: 307.90,
+        originalPrice: 469.00,
+        checkoutUrl: 'https://pay.cakto.com.br/nyooujd_454658',
+        downloadSlug: 'cypecad-2026',
+        featured: true,
+        imageUrl: "/images/products/cype_2026-card-71-20261112.webp",
+        gallery: ["/images/products/cype_2026-card-71-20261112.webp"]
+      },
       {
         quantity: 20251,
         label: 'Windows - 2025.d (Todos os Idiomas)',
@@ -976,40 +991,14 @@ export const products: Product[] = [
         downloadSlug: 'cypecad-2025',
         imageUrl: "/images/products/cype_2026-card-70-20261112.webp",
         gallery: ["/images/products/cype_2026-card-70-20261112.webp"]
-      },
-      {
-        quantity: 20261,
-        label: 'Windows - 2026.a (Português Brasil)',
-        platform: 'Windows',
-        year: '2026.a',
-        price: 307.90,
-        originalPrice: 469.00,
-        checkoutUrl: 'https://pay.cakto.com.br/nyooujd_454658',
-        downloadSlug: 'cypecad-2026',
-        imageUrl: "/images/products/cype_2026-card-71-20261112.webp",
-        gallery: ["/images/products/cype_2026-card-71-20261112.webp"]
-      },
-      {
-        quantity: 20271,
-        label: 'Windows - 2027.a (Todos os Idiomas)',
-        platform: 'Windows',
-        year: '2027.a',
-        price: 299.90,
-        originalPrice: 799.00,
-        checkoutUrl: 'https://pay.cakto.com.br/qksobr6',
-        driveUrl: 'https://drive.google.com/drive/folders/1wp0tXGCwPnHHyX2n9oGhvsenjqJwwfgN?usp=drive_link',
-        downloadSlug: 'cypecad-2027',
-        imageUrl: "/images/products/cype_2026-card-72-20261112.webp",
-        gallery: ["/images/products/cype_2026-card-72-20261112.webp"]
       }
     ],
     features: [
       'Inclui CYPECAD, CYPE 3D, CYPETHERM, Arquimedes, Gerador de Preços entre outros',
       'Todos os módulos ativos (concreto armado, protendido, estruturas metálicas, fundações e instalações)',
-      '2027.a: edição mais avançada da nossa oferta, com todos os módulos e todos os idiomas',
-      '2025.d: todos os idiomas | 2026.a: Português Brasil (PT-BR)',
-      '2027.a: instalação em apenas uma máquina',
-      '2025.d e 2026.a: instalação permitida em várias máquinas',
+      '2026.a: versão mais recente da nossa oferta, em Português Brasil (PT-BR)',
+      '2025.d: todos os idiomas',
+      '2026.a e 2025.d: instalação permitida em várias máquinas',
       'Em todas as versões, o suporte atende somente uma máquina por vez',
       'Ativação vitalícia sem mensalidades, respeitando o limite de máquinas de cada versão',
       'Acompanha instruções em vídeo passo a passo para instalação',

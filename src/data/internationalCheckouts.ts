@@ -71,7 +71,6 @@ export const INTERNATIONAL_OPTION_CHECKOUTS: Record<string, string> = {
   // CYPE
   cype_2026_20251: 'https://pay.cakto.com.br/3672xji',
   cype_2026_20261: 'https://pay.cakto.com.br/3cpy9f8',
-  cype_2026_20271: 'https://pay.cakto.com.br/qz48nkg',
 
   // ArchiCAD BRA
   archicad_30_281: 'https://pay.cakto.com.br/mgm7azd',
@@ -156,7 +155,6 @@ export const INTERNATIONAL_SLUG_CHECKOUTS: Record<string, string> = {
 
   'cypecad-2025': 'https://pay.cakto.com.br/3672xji',
   'cypecad-2026': 'https://pay.cakto.com.br/3cpy9f8',
-  'cypecad-2027': 'https://pay.cakto.com.br/qz48nkg',
 
   'archicad-28-bra': 'https://pay.cakto.com.br/mgm7azd',
   'archicad-29-bra': 'https://pay.cakto.com.br/oidqniy',

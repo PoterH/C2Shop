@@ -178,6 +178,11 @@ const AVATAR_COLORS = [
 
 
 
+/** The option selected first: the one marked featured, else the cheapest. */
+const defaultLicenseOption = (options?: LicenseOption[]) =>
+  options?.find((option) => option.featured) ??
+  options?.reduce<LicenseOption | undefined>((cheapest, option) => (!cheapest || option.price < cheapest.price ? option : cheapest), undefined);
+
 const ProductDetailContent: React.FC = () => {
   const navigate = useNavigate();
   const localize = useText();
@@ -186,8 +191,7 @@ const ProductDetailContent: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedPlan, setSelectedPlan] = useState<'recurrent' | 'avulso'>('recurrent');
   const [selectedLicenseOption, setSelectedLicenseOption] = useState<LicenseOption | undefined>(() => {
-    const options = getProductBySlug(slug || '')?.licenseOptions;
-    return options?.reduce<LicenseOption | undefined>((cheapest, option) => !cheapest || option.price < cheapest.price ? option : cheapest, undefined);
+    return defaultLicenseOption(getProductBySlug(slug || '')?.licenseOptions);
   });
   const [quantity, setQuantity] = useState<number>(1);
   const [mobileInfoOpen, setMobileInfoOpen] = useState<'description' | 'specs' | 'activation' | null>(null);
@@ -232,12 +236,7 @@ const ProductDetailContent: React.FC = () => {
   }, [product]);
 
   useEffect(() => {
-    const options = product?.licenseOptions;
-    const cheapest = options?.reduce<LicenseOption | undefined>(
-      (acc, option) => (!acc || option.price < acc.price ? option : acc),
-      undefined
-    );
-    setSelectedLicenseOption(cheapest);
+    setSelectedLicenseOption(defaultLicenseOption(product?.licenseOptions));
     setQuantity(1);
     setActiveThumbIndex(0);
     setShowAllReviews(false);
@@ -360,12 +359,10 @@ const ProductDetailContent: React.FC = () => {
   const handleSelectPlatform = (platform: 'Windows' | 'macOS') => {
     if (!product.licenseOptions) return;
     setActiveThumbIndex(0);
-    // Pick the cheapest option available for that platform first
-    const platformOptions = product.licenseOptions
-      .filter((opt) => opt.platform === platform)
-      .sort((a, b) => a.price - b.price);
-    if (platformOptions.length > 0) {
-      setSelectedLicenseOption(platformOptions[0]);
+    // Pick the featured option for that platform, else its cheapest
+    const platformOption = defaultLicenseOption(product.licenseOptions.filter((opt) => opt.platform === platform));
+    if (platformOption) {
+      setSelectedLicenseOption(platformOption);
     }
   };
 
