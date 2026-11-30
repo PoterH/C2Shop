@@ -1780,7 +1780,7 @@ export const products: Product[] = [
     price: 349.90,
     originalPrice: 489.00,
     checkoutUrl: 'https://pay.cakto.com.br/aaddsnu',
-    imageUrl: "/images/products/promob-card-5-20261111.webp",
+    imageUrl: "/images/products/promob-plus-professional-2026-v2.webp",
     ean13: '8388917966100',
     mpn: 'PRMB-PLUS-WW2026-C2',
     licenseOptions: [
@@ -1794,7 +1794,7 @@ export const products: Product[] = [
         checkoutUrl: 'https://pay.cakto.com.br/aaddsnu',
         internationalCheckoutUrl: 'https://pay.cakto.com.br/3bc5zyh',
         downloadSlug: 'promob-plus-professional-2026',
-        imageUrl: "/images/products/promob-card-5-20261111.webp",
+        imageUrl: "/images/products/promob-plus-professional-2026-v2.webp",
         driveUrl: 'https://drive.google.com/drive/folders/11wI5uSksi7h_CP4fwQVDulz6hqZvEfoE?usp=sharing'
       }
     ],
