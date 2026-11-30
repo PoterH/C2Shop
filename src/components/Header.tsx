@@ -288,7 +288,7 @@ const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
         ],
       },
     ],
-    featuredSlugs: ['autocad-2027-windows', 'sketchup-pro-2026-windows', 'cypecad-2026'],
+    featuredSlugs: ['autocad-2027-windows', 'sketchup-pro-2026-windows', 'archicad-30-bra'],
   },
 ];
 

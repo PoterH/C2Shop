@@ -682,7 +682,7 @@ export const products: Product[] = [
     price: 87.90,
     originalPrice: 152.90,
     checkoutUrl: 'https://pay.cakto.com.br/887oxn6',
-    imageUrl: "/images/products/sketchup-card-7-20261112.webp",
+    imageUrl: "/images/products/sketchup-pro-2027-cover-v2.webp",
     ean13: '8388917941206',
     mpn: 'SKP-PRO-WW2026-C2',
     licenseOptions: [
@@ -695,7 +695,7 @@ export const products: Product[] = [
         originalPrice: 152.90,
         checkoutUrl: 'https://pay.cakto.com.br/887oxn6',
         downloadSlug: 'sketchup-pro-2021-windows',
-        imageUrl: "/images/products/sketchup-card-15-20261112.webp"
+        imageUrl: "/images/products/sketchup-pro-2021-windows-v2.webp"
       },
       {
         quantity: 20241,
@@ -752,8 +752,8 @@ export const products: Product[] = [
         downloadSlug: 'sketchup-pro-2026-macos',
         imageUrl: "/images/products/sketchup-card-11-20261112.webp"
       },
-      {"quantity":20271,"label":"Windows - 2027","platform":"Windows","year":"2027","price":167.9,"originalPrice":288.90,"checkoutUrl":"https://pay.cakto.com.br/3c8sik6","internationalCheckoutUrl":"https://pay.cakto.com.br/3c8sik6","driveUrl":"https://drive.google.com/drive/folders/1rcSMvCV5MFqJunxKwrAR3_olmBFtuNZT?usp=sharing","downloadSlug":"sketchup-pro-2027-windows","imageUrl":"/images/products/sketchup-card-8-20261112.webp"},
-      {"quantity":20272,"label":"macOS - 2027","platform":"macOS","year":"2027","price":187.9,"originalPrice":288.90,"checkoutUrl":"https://pay.cakto.com.br/3bnzc7t","internationalCheckoutUrl":"https://pay.cakto.com.br/3bnzc7t","driveUrl":"https://drive.google.com/drive/folders/1AzyE3jJ1ER1RKyA6sI-dfCn1uvbJqAcM?usp=drive_link","downloadSlug":"sketchup-pro-2027-macos","imageUrl":"/images/products/sketchup-card-9-20261112.webp"}
+      {"quantity":20271,"label":"Windows - 2027","platform":"Windows","year":"2027","price":167.9,"originalPrice":288.90,"checkoutUrl":"https://pay.cakto.com.br/3c8sik6","internationalCheckoutUrl":"https://pay.cakto.com.br/3c8sik6","driveUrl":"https://drive.google.com/drive/folders/1rcSMvCV5MFqJunxKwrAR3_olmBFtuNZT?usp=sharing","downloadSlug":"sketchup-pro-2027-windows","imageUrl":"/images/products/sketchup-pro-2027-windows-v2.webp"},
+      {"quantity":20272,"label":"macOS - 2027","platform":"macOS","year":"2027","price":187.9,"originalPrice":288.90,"checkoutUrl":"https://pay.cakto.com.br/3bnzc7t","internationalCheckoutUrl":"https://pay.cakto.com.br/3bnzc7t","driveUrl":"https://drive.google.com/drive/folders/1AzyE3jJ1ER1RKyA6sI-dfCn1uvbJqAcM?usp=drive_link","downloadSlug":"sketchup-pro-2027-macos","imageUrl":"/images/products/sketchup-pro-2027-macos-v2.webp"}
     ],
     features: [
       'Versão completa e vitalícia (Sem mensalidades ou anuidades)',

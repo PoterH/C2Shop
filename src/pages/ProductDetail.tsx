@@ -1655,7 +1655,6 @@ const ProductDetailContent: React.FC = () => {
                     <ReviewsMoreButton
                       open={showAllReviews}
                       count={extra.length}
-                      initials={extra.slice(0, 3).map((r) => r.author.trim().charAt(0).toUpperCase())}
                       onToggle={() => {
                 const closing = showAllReviews;
                 setShowAllReviews(!closing);
