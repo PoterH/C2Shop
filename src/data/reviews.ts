@@ -706,7 +706,9 @@ export const reviewsData: Record<string, Review[]> = {
       "date": "2 meses atrás",
       "country": "BR",
       "comment": "Gostei muito, fácil de instalar."
-    },
+    }
+  ],
+  "promob_enterprise_2024": [
     {
       "author": "Robson Alcântara",
       "rating": 5,
@@ -908,20 +910,6 @@ export const reviewsData: Record<string, Review[]> = {
       "comment": "ArchiCAD BRA em português com template brasileiro certinho. Rodando super leve!"
     },
     {
-      "author": "Bianca M. Vieira",
-      "rating": 5,
-      "date": "5 dias atrás",
-      "country": "BR",
-      "comment": "Instalei no meu MacBook Air M2 e ficou perfeito."
-    },
-    {
-      "author": "Ethan Brooks",
-      "rating": 5,
-      "date": "1 week ago",
-      "country": "US",
-      "comment": "Runs natively on Apple Silicon. Smooth installation."
-    },
-    {
       "author": "Pedro Valadares",
       "rating": 5,
       "date": "1 semana atrás",
@@ -948,13 +936,6 @@ export const reviewsData: Record<string, Review[]> = {
       "date": "há 3 semanas",
       "country": "PT",
       "comment": "Fácil instalação e excelente apoio ao cliente."
-    },
-    {
-      "author": "Mariana Fontenelle",
-      "rating": 5,
-      "date": "1 mês atrás",
-      "country": "BR",
-      "comment": "O vídeo tutorial mostra o passo a passo exato tanto pra Windows quanto pra Mac."
     },
     {
       "author": "Guilherme A. Pacheco",
@@ -1011,6 +992,29 @@ export const reviewsData: Record<string, Review[]> = {
       "date": "5 meses atrás",
       "country": "BR",
       "comment": "Aprovado!"
+    }
+  ],
+  "archicad_29": [
+    {
+      "author": "Bianca M. Vieira",
+      "rating": 5,
+      "date": "5 dias atrás",
+      "country": "BR",
+      "comment": "Instalei no meu MacBook Air M2 e ficou perfeito."
+    },
+    {
+      "author": "Ethan Brooks",
+      "rating": 5,
+      "date": "1 week ago",
+      "country": "US",
+      "comment": "Runs natively on Apple Silicon. Smooth installation."
+    },
+    {
+      "author": "Mariana Fontenelle",
+      "rating": 5,
+      "date": "1 mês atrás",
+      "country": "BR",
+      "comment": "O vídeo tutorial mostra o passo a passo exato tanto pra Windows quanto pra Mac."
     }
   ],
   "coreldraw_2026": [

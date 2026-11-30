@@ -3,6 +3,8 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 import { LearnMoreChevron } from './LearnMoreChevron';
 import { useText } from '../hooks/useText';
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { SearchSuggestions } from './SearchSuggestions';
+import { useSearchSuggestions } from '../hooks/useSearchSuggestions';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Menu,
@@ -233,7 +235,8 @@ const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
         seeAllLink: catalogLink('Marcenaria & Móveis Planejados'),
         items: [
           { name: 'SketchUp Pro (2021 a 2027)', slug: 'sketchup-pro-2026-windows' },
-          { name: 'Promob Plus (2024 Enterprise e 2026 Pro)', slug: 'promob-plus-professional-2026' },
+          { name: 'Promob Plus 2026 Professional', slug: 'promob-plus-professional-2026' },
+          { name: 'Promob Plus 2024 Enterprise', slug: 'promob-plus-enterprise-2024' },
           { name: 'Rhinoceros', slug: 'rhinoceros-9' },
           { name: 'Vectric Aspire Pro 12.5 (CNC Router)', slug: 'vectric-aspire-pro-12-5' },
         ],
@@ -269,7 +272,7 @@ const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
           { name: 'Autodesk AutoCAD (2019 a 2027)', slug: 'autocad-2027-windows' },
           { name: 'SketchUp Pro (2021 a 2027)', slug: 'sketchup-pro-2026-windows' },
           { name: 'Autodesk Revit (2024 a 2027)', slug: 'revit-2027' },
-          { name: 'Graphisoft ArchiCAD (28, 29 e 30 BRA)', slug: 'archicad-30-bra' },
+          { name: 'Graphisoft ArchiCAD 30', slug: 'archicad-30-bra' },
           { name: 'Autodesk Civil 3D 2027', slug: 'civil-3d-2027' },
         ],
       },
@@ -387,8 +390,7 @@ const HeaderContent: React.FC = () => {
   const whatsappMessage = encodeURIComponent(localize('Olá, tenho interesse em um software da C2Tech e gostaria de tirar uma dúvida.'));
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
+  const openSearchResults = () => {
     if (searchQuery.trim()) {
       navigate(`/catalogo?q=${encodeURIComponent(searchQuery.trim())}`);
       setSearchQuery('');
@@ -398,13 +400,24 @@ const HeaderContent: React.FC = () => {
     }
   };
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    openSearchResults();
+  };
+
+  const suggestions = useSearchSuggestions(searchQuery, 6, () => {
+    setSearchQuery('');
+    setIsDesktopSearchOpen(false);
+  });
+
   useEffect(() => () => {
     if (megaCloseTimeoutRef.current) window.clearTimeout(megaCloseTimeoutRef.current);
   }, []);
 
   useEffect(() => {
     if (!isDesktopSearchOpen) return;
-    requestAnimationFrame(() => desktopSearchInputRef.current?.focus());
+    // After the panel starts to show: a hidden field cannot take the focus.
+    const focusTimer = window.setTimeout(() => desktopSearchInputRef.current?.focus(), 60);
     const handlePointerDown = (event: MouseEvent) => {
       if (desktopSearchRef.current && !desktopSearchRef.current.contains(event.target as Node)) {
         setIsDesktopSearchOpen(false);
@@ -416,6 +429,7 @@ const HeaderContent: React.FC = () => {
     document.addEventListener('mousedown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
+      window.clearTimeout(focusTimer);
       document.removeEventListener('mousedown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
@@ -896,19 +910,23 @@ const HeaderContent: React.FC = () => {
                   </button>
 
                   <div
-                    className={`absolute right-0 top-full mt-2.5 w-72 sm:w-80 z-50 transition-all duration-200 origin-top-right ${
+                    className={`absolute right-0 top-full mt-2.5 w-80 sm:w-[26rem] z-50 transition-all duration-200 origin-top-right ${
                       isDesktopSearchOpen
                         ? 'visible opacity-100 translate-y-0 scale-100 pointer-events-auto'
                         : 'invisible opacity-0 -translate-y-1.5 scale-95 pointer-events-none'
                     }`}
                   >
+                    <div className="overflow-hidden bg-white rounded-2xl shadow-xl border border-slate-200/90">
                     <form
+                      role="search"
                       onSubmit={handleSearch}
-                      className="bg-white rounded-2xl shadow-xl border border-slate-200/90 p-2 flex items-center gap-1.5"
+                      className="p-2 flex items-center gap-1.5"
                     >
                       <input
                         ref={desktopSearchInputRef}
                         type="text"
+                        {...suggestions.inputProps}
+                        aria-label={localize("Pesquisar softwares")}
                         placeholder={t('nav_search_short')}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
@@ -922,6 +940,8 @@ const HeaderContent: React.FC = () => {
                         <Search className="w-4 h-4" />
                       </button>
                     </form>
+                    <SearchSuggestions state={suggestions} onViewAll={openSearchResults} className="border-t border-slate-100" />
+                    </div>
                   </div>
                 </div>
 

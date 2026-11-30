@@ -9,6 +9,7 @@ import {
   TrustGuaranteesModal
 } from '../components/TrustBadges';
 import { products } from '../data/products';
+import { searchProducts } from '../utils/productSearch';
 import { matchesCatalogCategory, resolveCatalogCategory } from '../data/catalogNavigation';
 import { ProductCard } from '../components/ProductCard';
 import {
@@ -108,7 +109,10 @@ export const Catalog: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const searchTerm = searchParams.get('q') || '';
   const selectedCategory = resolveCatalogCategory(searchParams.get('categoria') || 'Todos');
-  const [sortBy, setSortBy] = useState<SortOption>('sales_desc');
+  // Results of a search are ordered by relevance until the visitor picks another order.
+  const [chosenSort, setSortBy] = useState<SortOption>();
+  const sortBy = chosenSort ?? (searchTerm.trim() ? 'relevance' : 'sales_desc');
+  const search = searchTerm.trim() ? searchProducts(searchTerm) : undefined;
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
   const [isGuaranteesModalOpen, setIsGuaranteesModalOpen] = useState(false);
@@ -152,27 +156,9 @@ export const Catalog: React.FC = () => {
 
   // Filtered and sorted products
   const sortedProducts = useMemo(() => {
-    const searchTerm = searchParams.get('q') || '';
     const selectedCategory = resolveCatalogCategory(searchParams.get('categoria') || 'Todos');
-    const filtered = products.filter((product) => {
-      // 1. Search term filter
-      if (searchTerm.trim()) {
-        const lowerSearch = searchTerm.toLowerCase();
-        const matchesSearch =
-          product.name.toLowerCase().includes(lowerSearch) ||
-          product.description.toLowerCase().includes(lowerSearch) ||
-          product.category.toLowerCase().includes(lowerSearch) ||
-          (product.keywords && product.keywords.some((k: string) => k.toLowerCase().includes(lowerSearch)));
-        if (!matchesSearch) return false;
-      }
-
-      // 2. Category filter
-      if (!matchesCatalogCategory(product, selectedCategory)) {
-        return false;
-      }
-
-      return true;
-    });
+    // Search results already come ordered by relevance.
+    const filtered = (search?.products ?? products).filter((product) => matchesCatalogCategory(product, selectedCategory));
 
     const list = [...filtered];
 
@@ -201,7 +187,7 @@ export const Catalog: React.FC = () => {
       default:
         return list;
     }
-  }, [searchParams, sortBy]);
+  }, [search, searchParams, sortBy]);
 
   const currentSortItem = SORT_OPTIONS.find((opt) => opt.id === sortBy) || SORT_OPTIONS[0];
 
@@ -267,15 +253,25 @@ export const Catalog: React.FC = () => {
 
           {/* Search Term active notification (if user searched via header) */}
           {searchTerm && (
-            <div className="mt-4 flex items-center justify-between bg-blue-50 border border-blue-200/70 rounded-xl px-4 py-2.5 text-sm sm:text-base text-blue-900 max-w-4xl">
+            <div className="mt-4 flex items-center justify-between gap-3 bg-blue-50 border border-blue-200/70 rounded-xl px-4 py-2.5 text-sm sm:text-base text-blue-900 max-w-4xl">
               <div className="flex items-center gap-2">
                 <Search className="w-4 h-4 text-[#0066FF] shrink-0" />
-                <span>{localize(language === 'en' ? 'Search results for:' : language === 'es' ? 'Resultados de la búsqueda por:' : 'Resultados da busca por:')} <strong>"{localize(searchTerm)}"</strong></span>
+                <span>{localize(language === 'en' ? 'Search results for:' : language === 'es' ? 'Resultados de la búsqueda por:' : 'Resultados da busca por:')} <strong>"{searchTerm}"</strong>
+                  {search?.quality === 'match' && search.corrected && (
+                    <span className="block">{localize(language === 'en' ? 'Did you mean' : language === 'es' ? 'Quisiste decir' : 'Você quis dizer')} <strong>{search.corrected}</strong>?</span>
+                  )}
+                  {search?.quality === 'approximate' && (
+                    <span className="block">{localize(language === 'en' ? 'No exact match. These are the closest.' : language === 'es' ? 'No hay una coincidencia exacta. Estos son los más parecidos.' : 'Não achamos esse nome exato. Estes são os mais parecidos.')}</span>
+                  )}
+                  {search?.quality === 'popular' && (
+                    <span className="block">{localize(language === 'en' ? 'We could not find that name. These are the most popular.' : language === 'es' ? 'No encontramos ese nombre. Estos son los más buscados.' : 'Não encontramos esse nome. Estes são os mais procurados.')}</span>
+                  )}
+                </span>
               </div>
               <button
                 type="button"
                 onClick={handleClearSearch}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-2.5 py-1 rounded-lg transition-colors shadow-2xs"
+                className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 bg-white border border-blue-200 px-2.5 py-1 rounded-lg transition-colors shadow-2xs"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>{localize(language === 'en' ? 'Clear search' : language === 'es' ? 'Limpiar búsqueda' : 'Limpar busca')}</span>
@@ -287,7 +283,7 @@ export const Catalog: React.FC = () => {
         {/* Sub-bar: Products Count (Left) & Sort Dropdown (Right) */}
         <div className="border-y border-slate-200/80 py-3.5 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="text-sm sm:text-base text-slate-500 font-medium">
-            {localize(language === 'en' ? 'Showing' : language === 'es' ? 'Mostrando' : 'Exibindo')} <span className="font-bold text-slate-800">{sortedProducts.length}</span> {localize(sortedProducts.length === 1 ? (language === 'en' ? 'product' : language === 'es' ? 'producto' : 'produto') : (language === 'en' ? 'products' : language === 'es' ? 'productos' : 'produtos'))} {localize(language === 'en' ? 'in category' : language === 'es' ? 'en la categoría' : 'na categoria')}
+            {localize(language === 'en' ? 'Showing' : language === 'es' ? 'Mostrando' : 'Exibindo')} <span className="font-bold text-slate-800">{sortedProducts.length}</span> {localize(sortedProducts.length === 1 ? (language === 'en' ? 'product' : language === 'es' ? 'producto' : 'produto') : (language === 'en' ? 'products' : language === 'es' ? 'productos' : 'produtos'))} {localize(search ? (language === 'en' ? 'found' : language === 'es' ? 'encontrados' : sortedProducts.length === 1 ? 'encontrado' : 'encontrados') : (language === 'en' ? 'in category' : language === 'es' ? 'en la categoría' : 'na categoria'))}
           </div>
 
           <div className="t-acc flex items-center gap-2 relative self-start sm:self-auto" ref={dropdownRef} data-open={isSortOpen ? 'true' : 'false'}>

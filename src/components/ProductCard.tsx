@@ -9,6 +9,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { AnimatedPrice } from './AnimatedPrice';
 import { LearnMoreChevron } from './LearnMoreChevron';
+import { PlatformIcons } from './PlatformIcons';
 
 interface ProductCardProps {
   product: Product;
@@ -99,17 +100,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             {localize(product.name)}
           </h3>
           <div className="space-y-1 text-[10px] sm:text-xs leading-snug text-slate-600">
-            <p className="line-clamp-1" title={product.compatibility}>
+            <p className="flex items-center gap-1.5">
               <span className="font-semibold text-slate-700">
                 {localize(language === 'en' ? 'Compatible with' : language === 'es' ? 'Compatible con' : 'Compatível com')}:
-              </span>{' '}
-              {localize(product.compatibility)}
+              </span>
+              <PlatformIcons compatibility={product.compatibility} />
             </p>
-            <p className="line-clamp-1" title={product.version}>
+            <p className="line-clamp-1" title={product.language || product.version}>
               <span className="font-semibold text-slate-700">
-                {localize(language === 'en' ? 'Version' : language === 'es' ? 'Versión' : 'Versão')}:
+                {localize(product.language
+                  ? (language === 'en' ? 'Language' : language === 'es' ? 'Idioma' : 'Linguagem')
+                  : (language === 'en' ? 'Version' : language === 'es' ? 'Versión' : 'Versão'))}:
               </span>{' '}
-              {localize(product.version)}
+              {localize(product.language || product.version)}
             </p>
           </div>
           {productReviews.length > 0 && (

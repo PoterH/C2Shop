@@ -15,6 +15,8 @@ const COMPLEMENTS: Record<string, string[]> = {
   rhinoceros_8: ['vray_7'],
   '3ds_max_2027': ['vray_7'],
   revit_2027: ['enscape'],
+  archicad_28: ['enscape'],
+  archicad_29: ['enscape'],
   archicad_30: ['enscape'],
   parallels_desktop_26: ['windows_11_pro'],
   adobe_acrobat_pro_2026: ['office_25_win'],

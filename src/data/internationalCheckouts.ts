@@ -72,11 +72,11 @@ export const INTERNATIONAL_OPTION_CHECKOUTS: Record<string, string> = {
   cype_2026_20251: 'https://pay.cakto.com.br/3672xji',
   cype_2026_20261: 'https://pay.cakto.com.br/3cpy9f8',
 
-  // ArchiCAD BRA
-  archicad_30_281: 'https://pay.cakto.com.br/mgm7azd',
-  archicad_30_291: 'https://pay.cakto.com.br/oidqniy',
+  // ArchiCAD
+  archicad_28_281: 'https://pay.cakto.com.br/mgm7azd',
+  archicad_29_291: 'https://pay.cakto.com.br/oidqniy',
   archicad_30_301: 'https://pay.cakto.com.br/bqytmz2',
-  archicad_30_282: 'https://pay.cakto.com.br/3anvnfj',
+  archicad_28_282: 'https://pay.cakto.com.br/3anvnfj',
 
   // CorelDRAW Graphics Suite
   coreldraw_2026_20141: 'https://pay.cakto.com.br/pbr3xer',
@@ -88,7 +88,7 @@ export const INTERNATIONAL_OPTION_CHECKOUTS: Record<string, string> = {
   coreldraw_2026_20262: 'https://pay.cakto.com.br/g29y9hc',
 
   // Promob Plus
-  promob_professional_2025_20241: 'https://pay.cakto.com.br/m2hsa5x',
+  promob_enterprise_2024_20241: 'https://pay.cakto.com.br/m2hsa5x',
   promob_professional_2025_20251: 'https://pay.cakto.com.br/3f4gqjz',
   promob_professional_2025_20261: 'https://pay.cakto.com.br/3bc5zyh',
 

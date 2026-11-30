@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { products } from '../data/products';
+import { currentProductSlug, products } from '../data/products';
 import { cartItemKey, itemTotal } from '../utils/cart';
 import type { Product, LicenseOption } from '../data/products';
 import { trackEvent } from '../utils/pixel';
@@ -36,7 +36,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const saved: unknown = JSON.parse(localStorage.getItem('c2shop_cart') || '[]');
       return Array.isArray(saved) ? saved.filter((item): item is Product => Boolean(item && typeof item.id === 'string' && typeof item.name === 'string' && typeof item.price === 'number')).map(item => {
-        const current = products.find(product => product.slug === item.slug);
+        const current = products.find(product => product.slug === currentProductSlug(item.slug, item.selectedLicenseOption?.quantity));
         if(!current)return item;
         const option = current.licenseOptions?.find(option => option.quantity === item.selectedLicenseOption?.quantity);
         // An edition that became its own product (e.g. Office split by platform) is kept as that product.

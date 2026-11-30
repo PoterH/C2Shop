@@ -1,14 +1,14 @@
 import { HomeTrustpilot } from '../components/HomeTrustpilot';
 import { HeroBenefitsStack } from '../components/HeroBenefitsStack';
+import { HeroSearch } from '../components/HeroSearch';
 import { HowItWorks } from '../components/HowItWorks';
 import { ProductCarousel } from '../components/ProductCarousel';
 import { SupportBand } from '../components/SupportBand';
 import { LearnMoreChevron } from '../components/LearnMoreChevron';
 import { useText } from '../hooks/useText';
 import React, { useState, useRef, useMemo, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
-  Search,
   ChevronDown,
 } from 'lucide-react';
 import { products } from '../data/products';
@@ -60,8 +60,6 @@ const HERO_CUSTOMER_AVATARS = [
 
 export const Home: React.FC = () => {
   const localize = useText();
-  const navigate = useNavigate();
-  const [heroSearch, setHeroSearch] = useState('');
   const { language } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<string>('microsoft');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -226,30 +224,7 @@ export const Home: React.FC = () => {
             />
             {/* Hero catalog search */}
             <div className="home-hero-search w-full max-w-2xl relative z-20">
-            <form
-              role="search"
-              aria-label={localize('Pesquisar softwares')}
-              onSubmit={(event) => {
-                event.preventDefault();
-                const query = heroSearch.trim();
-                navigate(query ? `/catalogo?q=${encodeURIComponent(query)}` : '/catalogo');
-              }}
-              className="flex items-center gap-2 rounded-control bg-white p-2 pl-4 sm:pl-5 border border-sky-200/80 shadow-[0_4px_16px_rgba(15,23,42,0.12)] focus-within:ring-4 focus-within:ring-action-primary/25 focus-within:border-action-primary transition-shadow"
-            >
-              <Search className="w-5 h-5 text-action-primary shrink-0" aria-hidden="true" />
-              <label htmlFor="hero-software-search" className="sr-only">{localize('Qual software você procura?')}</label>
-              <input
-                id="hero-software-search"
-                type="search"
-                value={heroSearch}
-                onChange={(event) => setHeroSearch(event.target.value)}
-                placeholder={localize(language === 'en' ? 'Find your software…' : language === 'es' ? 'Encuentra tu software…' : 'Qual software você procura?')}
-                className="w-full min-w-0 bg-transparent py-3 text-base text-slate-900 placeholder:text-slate-400 outline-none"
-              />
-              <button type="submit" className="shrink-0 rounded-xl bg-action-primary hover:bg-action-primary-hover px-4 sm:px-6 py-3 text-sm sm:text-base font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary">
-                {localize(language === 'en' ? 'Search' : language === 'es' ? 'Buscar' : 'Buscar')}
-              </button>
-            </form>
+              <HeroSearch />
             </div>
             <HeroBenefitsStack />
           </div>

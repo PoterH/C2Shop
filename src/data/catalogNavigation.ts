@@ -66,6 +66,7 @@ export const CATALOG_SECTIONS = [
         "title": "Marcenaria & Móveis Planejados",
         "slugs": [
           "promob-plus-professional-2026",
+          "promob-plus-enterprise-2024",
           "vectric-aspire-pro-12-5",
           "rhinoceros-9",
           "sketchup-pro-2026-windows"
@@ -96,6 +97,8 @@ export const CATALOG_SECTIONS = [
           "revit-2027",
           "sketchup-pro-2026-windows",
           "archicad-30-bra",
+          "archicad-29",
+          "archicad-28",
           "civil-3d-2027",
           "autocad-architecture-2027",
           "autocad-mep-2027",

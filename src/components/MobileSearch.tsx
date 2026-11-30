@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { useText } from '../hooks/useText';
+import { useSearchSuggestions } from '../hooks/useSearchSuggestions';
+import { SearchSuggestions } from './SearchSuggestions';
 
 export function MobileSearchEntry() {
  const navigate=useNavigate();const location=useLocation();
@@ -24,7 +26,9 @@ export function MobileSearchEntry() {
 export function MobileSearchPage(){
  const text=useText();const navigate=useNavigate();const location=useLocation();const input=useRef<HTMLInputElement>(null);
  const [query,setQuery]=useState((location.state as {query?:string})?.query||'');
+ const suggestions=useSearchSuggestions(query,8,()=>{});
+ const viewAll=()=>navigate('/catalogo'+(query.trim()?'?q='+encodeURIComponent(query.trim()):''),{replace:true});
  const close=()=>navigate((location.state as {from?:string})?.from||'/',{replace:true});
  useEffect(()=>{input.current?.focus();const key=(e:KeyboardEvent)=>{if(e.key==='Escape')close();};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[]);
- return <section className="mobile-search-page" aria-label={text('Pesquisar softwares')}><div className="mobile-search-close-row"><button onClick={close} aria-label={text('Fechar pesquisa')}><X size={27}/></button></div><form role="search" onSubmit={e=>{e.preventDefault();navigate('/catalogo'+(query.trim()?'?q='+encodeURIComponent(query.trim()):''),{replace:true});}}><input ref={input} type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={text('Pesquisar no catálogo')} aria-label={text('Pesquisar softwares')} autoComplete="off" enterKeyHint="search"/><button type="submit" aria-label={text('Pesquisar')}><Search size={23}/></button></form></section>;
+ return <section className="mobile-search-page" aria-label={text('Pesquisar softwares')}><div className="mobile-search-close-row"><button onClick={close} aria-label={text('Fechar pesquisa')}><X size={27}/></button></div><form role="search" onSubmit={e=>{e.preventDefault();viewAll();}}><input ref={input} type="search" {...suggestions.inputProps} value={query} onChange={e=>setQuery(e.target.value)} placeholder={text('Pesquisar no catálogo')} aria-label={text('Pesquisar softwares')} enterKeyHint="search"/><button type="submit" aria-label={text('Pesquisar')}><Search size={23}/></button></form><SearchSuggestions state={suggestions} onViewAll={viewAll} className="mobile-search-results mt-3 rounded-2xl border border-slate-200"/></section>;
 }

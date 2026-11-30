@@ -485,6 +485,9 @@ const ProductDetailContent: React.FC = () => {
     },
   };
 
+  // Products split by edition offer a language (BRA, INT) where the others offer a year.
+  const yearSelectorLabel = product.language ? (language === 'en' ? 'Language' : language === 'es' ? 'Idioma' : 'Linguagem') : t('year');
+
   const selectedVersionBadge = hasPlatformYearMatrix
     ? `${selectedPlatform} • Edição ${selectedLicenseOption?.year || '2027'}`
     : `${product.compatibility} • ${product.version}`;
@@ -854,13 +857,13 @@ const ProductDetailContent: React.FC = () => {
 
                 {/* Ano / Versão */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold text-slate-700">{localize(t('year'))}</label>
+                  <label className="block text-xs font-semibold text-slate-700">{localize(yearSelectorLabel)}</label>
                   <JellyRadio
-                    ariaLabel={localize(t('year'))}
+                    ariaLabel={localize(yearSelectorLabel)}
                     value={String(selectedLicenseOption?.quantity ?? availableYearsForPlatform[0]?.quantity ?? '')}
                     items={availableYearsForPlatform.map((opt) => ({
                       value: String(opt.quantity),
-                      label: opt.year,
+                      label: opt.language || opt.year,
                     }))}
                     onChange={(_, index) => {
                       const option = availableYearsForPlatform[index];

@@ -1625,3 +1625,7 @@ h1 {
   .order-bump-swing,
   .order-bump-swing .order-bump-badge { animation: none; }
 }
+
+/* Phone search page: the page itself scrolls, not the suggestion list. */
+.mobile-search-results ul{max-height:none}
+.mobile-search-page .mobile-search-results button{padding:12px 16px}

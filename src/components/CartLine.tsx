@@ -17,7 +17,7 @@ export function CartLine({ item, compact = false, editable = true }: { item: Pro
     <Link to={`/produto/${item.slug}`} onClick={() => setIsCartOpen(false)} className={`shrink-0 ${compact ? 'w-16' : 'w-20 sm:w-28'} flex items-start justify-center`}><img src={galleryImageSource(item.selectedLicenseOption?.imageUrl || item.imageUrl || '')} alt={item.name} className="w-full object-contain" /></Link>
     <div className="min-w-0 flex-1">
       <Link to={`/produto/${item.slug}`} onClick={() => setIsCartOpen(false)} className="font-bold text-action-primary leading-snug block">{text(item.name)}</Link>
-      <dl className="text-xs text-slate-500 mt-2 space-y-1"><div>{text('Plataforma')}: {text(item.selectedLicenseOption?.platform || item.compatibility)}</div><div>{text('Versão')}: {text(itemVersion(item))}</div><div>{text(itemValidity(item))}</div></dl>
+      <dl className="text-xs text-slate-500 mt-2 space-y-1"><div>{text('Plataforma')}: {text(item.selectedLicenseOption?.platform || item.compatibility)}</div><div>{text('Versão')}: {text(itemVersion(item))}</div>{item.selectedLicenseOption?.language && <div>{text('Linguagem')}: {item.selectedLicenseOption.language}</div>}<div>{text(itemValidity(item))}</div></dl>
       {item.selectedLicenseOption?.warning && <LicenseWarning compact text={text(item.selectedLicenseOption.warning)} />}
       {item.orderBump && <span className="inline-flex mt-2 rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">{text(`Oferta do checkout • ${ORDER_BUMP_DISCOUNT_PERCENT}% off`)}</span>}
       <div className="flex flex-wrap items-center justify-between gap-3 mt-4">

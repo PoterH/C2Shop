@@ -42,6 +42,8 @@ export interface Product {
   gallery?: string[];
   driveUrl?: string;
   internationalCheckoutUrl?: string;
+  /** Software language, shown on the card instead of the version. */
+  language?: string;
 }
 
 export interface LicenseOption {
@@ -57,6 +59,8 @@ export interface LicenseOption {
   imageUrl?: string;
   gallery?: string[];
   driveUrl?: string;
+  /** Software language, offered instead of the year (e.g. BRA, INT). */
+  language?: string;
   /** Selected first on the product page instead of the cheapest option. */
   featured?: boolean;
   /** Shown to the buyer whenever this option is selected (product page, cart and checkout). */
@@ -79,7 +83,7 @@ export const CATEGORIES = [
 export const products: Product[] = [
   {
     id: 'geo5_2024_win',
-    keywords: ['autodesk', 'engenharia', 'arquitetura', 'cad', 'bim'],
+    keywords: ['engenharia', 'arquitetura', 'cad', 'bim'],
     slug: 'geo5-2024-windows',
     name: 'GEO5 2024 (Todos os Módulos)',
     category: 'Engenharia e Arquitetura',
@@ -873,69 +877,152 @@ export const products: Product[] = [
 
   {
     id: 'archicad_30',
-    keywords: ['archicad', '28', '29', '30', 'bra', 'arquitetura', 'bim', 'graphisoft', 'cad'],
+    keywords: ['archicad', 'archicad 30', '30', 'bra', 'arquitetura', 'bim', 'graphisoft', 'cad'],
     slug: 'archicad-30-bra',
-    name: 'Graphisoft ArchiCAD BRA',
+    name: 'Graphisoft ArchiCAD 30',
+    category: 'Engenharia e Arquitetura',
+    compatibility: 'Windows',
+    version: '30',
+    language: 'BRA',
+    description: 'Software de autoria BIM líder mundial para arquitetura, documentação 2D/3D e modelagem construtiva.',
+    longDescription: 'O Graphisoft ArchiCAD 30 é a referência em modelagem arquitetônica e BIM. Desenvolvido por e para arquitetos, entrega modelagem precisa de volumes, automação de pranchas e cortes a partir do modelo 3D, além de coordenação Open BIM completa. Edição completa e vitalícia para Windows, em Português do Brasil.',
+    price: 157.90,
+    originalPrice: 254.90,
+    checkoutUrl: 'https://pay.cakto.com.br/khwk5iz',
+    imageUrl: '/images/products/archicad-30-bra-v2.webp',
+    ean13: '8388917951203',
+    mpn: 'ACAD-BRA-WW2026-C2',
+    licenseOptions: [
+      {
+        quantity: 301,
+        label: 'Windows - 30 BRA',
+        platform: 'Windows',
+        year: '30',
+        language: 'BRA',
+        price: 157.90,
+        originalPrice: 254.90,
+        checkoutUrl: 'https://pay.cakto.com.br/khwk5iz',
+        downloadSlug: 'archicad-30-bra',
+        imageUrl: '/images/products/archicad-30-bra-v2.webp'
+      }
+    ],
+    features: [
+      'Versão completa e funcional em Português Brasil (BRA)',
+      'Edição 30 para Windows 10 e 11 (64-bits)',
+      'Acesso vitalício sem mensalidades ou anuidades',
+      'Instalação assistida e tutorial passo a passo em vídeo inclusos',
+      'Entrega imediata por e-mail após a confirmação do pagamento',
+      'Suporte técnico dedicado via WhatsApp com garantia de 30 dias'
+    ],
+    requirements: {
+      os: 'Windows 10 ou 11 (64-bits)',
+      cpu: 'Intel Core i5 ou AMD Ryzen equivalente (Recomendado i7/Ryzen 7)',
+      ram: '8 GB (Recomendável: 16 GB ou mais)',
+      gpu: 'Placa com 2 GB VRAM dedicada com suporte a OpenGL 4.5 (Recomendado 4 GB+)',
+      storage: '5 GB de espaço livre para instalação (SSD recomendado)'
+    }
+  },
+  {
+    id: 'archicad_29',
+    keywords: ['archicad', 'archicad 29', '29', 'bra', 'int', 'macos', 'arquitetura', 'bim', 'graphisoft', 'cad'],
+    slug: 'archicad-29',
+    name: 'Graphisoft ArchiCAD 29',
     category: 'Engenharia e Arquitetura',
     compatibility: 'Windows e macOS',
-    version: '28, 29 e 30 (Português Brasil)',
+    version: '29',
+    language: 'BRA • INT',
     description: 'Software de autoria BIM líder mundial para arquitetura, documentação 2D/3D e modelagem construtiva.',
-    longDescription: 'O Graphisoft ArchiCAD BRA é a referência máxima em modelagem arquitetônica e engenharia BIM. Desenvolvido por e para arquitetos, entrega modelagem precisa de volumes, automação de pranchas e cortes a partir do modelo 3D, além de coordenação Open BIM completa. Disponível nas edições completas e vitalícias 28, 29 e 30 para Windows e na edição 28 para macOS, em Português do Brasil.',
+    longDescription: 'O Graphisoft ArchiCAD 29 é a referência em modelagem arquitetônica e BIM. Desenvolvido por e para arquitetos, entrega modelagem precisa de volumes, automação de pranchas e cortes a partir do modelo 3D, além de coordenação Open BIM completa. Edição completa e vitalícia em Português do Brasil para Windows e na versão internacional (INT) para macOS.',
+    price: 137.90,
+    originalPrice: 219.00,
+    checkoutUrl: 'https://pay.cakto.com.br/3fgpwfj_848451',
+    imageUrl: '/images/products/archicad_30-card-38-20261111.webp',
+    licenseOptions: [
+      {
+        quantity: 291,
+        label: 'Windows - 29 BRA',
+        platform: 'Windows',
+        year: '29',
+        language: 'BRA',
+        price: 137.90,
+        originalPrice: 219.00,
+        checkoutUrl: 'https://pay.cakto.com.br/3fgpwfj_848451',
+        downloadSlug: 'archicad-29-bra',
+        imageUrl: '/images/products/archicad_30-card-38-20261111.webp'
+      },
+      {
+        quantity: 292,
+        label: 'macOS - 29 INT',
+        platform: 'macOS',
+        year: '29',
+        language: 'INT',
+        price: 177.90,
+        originalPrice: 279.90,
+        checkoutUrl: '',
+        downloadSlug: 'archicad-29-int-macos',
+        imageUrl: '/images/products/archicad-29-int-macos.webp'
+      }
+    ],
+    features: [
+      'Windows: versão completa em Português Brasil (BRA)',
+      'macOS: versão completa internacional (INT)',
+      'Acesso vitalício sem mensalidades ou anuidades',
+      'Instalação assistida e tutorial passo a passo em vídeo inclusos',
+      'Entrega imediata por e-mail após a confirmação do pagamento',
+      'Suporte técnico dedicado via WhatsApp com garantia de 30 dias'
+    ],
+    requirements: {
+      os: 'Windows 10 ou 11 (64-bits) / macOS 13 Ventura ou superior (Apple Silicon e Intel)',
+      cpu: 'Intel Core i5 ou AMD Ryzen equivalente (Recomendado i7/Ryzen 7)',
+      ram: '8 GB (Recomendável: 16 GB ou mais)',
+      gpu: 'Placa com 2 GB VRAM dedicada com suporte a OpenGL 4.5 (Recomendado 4 GB+)',
+      storage: '5 GB de espaço livre para instalação (SSD recomendado)'
+    }
+  },
+  {
+    id: 'archicad_28',
+    keywords: ['archicad', 'archicad 28', '28', 'bra', 'macos', 'arquitetura', 'bim', 'graphisoft', 'cad'],
+    slug: 'archicad-28',
+    name: 'Graphisoft ArchiCAD 28',
+    category: 'Engenharia e Arquitetura',
+    compatibility: 'Windows e macOS',
+    version: '28',
+    language: 'BRA',
+    description: 'Software de autoria BIM líder mundial para arquitetura, documentação 2D/3D e modelagem construtiva.',
+    longDescription: 'O Graphisoft ArchiCAD 28 é a referência em modelagem arquitetônica e BIM. Desenvolvido por e para arquitetos, entrega modelagem precisa de volumes, automação de pranchas e cortes a partir do modelo 3D, além de coordenação Open BIM completa. Edição completa e vitalícia para Windows e macOS, em Português do Brasil.',
     price: 127.90,
     originalPrice: 209.00,
     checkoutUrl: 'https://pay.cakto.com.br/e6wi689',
-    imageUrl: "/images/products/archicad_30-card-39-20261111.webp",
-    ean13: '8388917951203',
-    mpn: 'ACAD-BRA-WW2026-C2',
+    imageUrl: '/images/products/archicad_30-card-37-20261111.webp',
     licenseOptions: [
       {
         quantity: 281,
         label: 'Windows - 28 BRA',
         platform: 'Windows',
         year: '28',
+        language: 'BRA',
         price: 127.90,
         originalPrice: 209.00,
         checkoutUrl: 'https://pay.cakto.com.br/e6wi689',
         downloadSlug: 'archicad-28-bra',
-        imageUrl: "/images/products/archicad_30-card-37-20261111.webp"
-      },
-      {
-        quantity: 291,
-        label: 'Windows - 29 BRA',
-        platform: 'Windows',
-        year: '29',
-        price: 137.90,
-        originalPrice: 219.00,
-        checkoutUrl: 'https://pay.cakto.com.br/3fgpwfj_848451',
-        downloadSlug: 'archicad-29-bra',
-        imageUrl: "/images/products/archicad_30-card-38-20261111.webp"
-      },
-      {
-        quantity: 301,
-        label: 'Windows - 30 BRA',
-        platform: 'Windows',
-        year: '30',
-        price: 157.90,
-        originalPrice: 254.90,
-        checkoutUrl: 'https://pay.cakto.com.br/khwk5iz',
-        downloadSlug: 'archicad-30-bra',
-        imageUrl: "/images/products/archicad_30-card-39-20261111.webp"
+        imageUrl: '/images/products/archicad_30-card-37-20261111.webp'
       },
       {
         quantity: 282,
         label: 'macOS - 28 BRA',
         platform: 'macOS',
         year: '28',
+        language: 'BRA',
         price: 167.90,
         originalPrice: 269.90,
         checkoutUrl: 'https://pay.cakto.com.br/3anvnfj',
         downloadSlug: 'archicad-28-bra-macos',
-        imageUrl: "/images/products/archicad-28-bra-macos.webp"
+        imageUrl: '/images/products/archicad-28-bra-macos.webp'
       }
     ],
     features: [
-      'Versões completas e funcionais em Português Brasil (BRA)',
-      'Edições 28, 29 e 30 para Windows 10 e 11 (64-bits) e edição 28 para macOS',
+      'Versão completa e funcional em Português Brasil (BRA)',
+      'Edição 28 para Windows 10 e 11 (64-bits) e para macOS',
       'Acesso vitalício sem mensalidades ou anuidades',
       'Instalação assistida e tutorial passo a passo em vídeo inclusos',
       'Entrega imediata por e-mail após a confirmação do pagamento',
@@ -1199,7 +1286,7 @@ export const products: Product[] = [
   },
   {
     id: 'tekla_2026',
-    keywords: ['autodesk', 'engenharia', 'arquitetura', 'cad', 'bim'],
+    keywords: ['engenharia', 'arquitetura', 'cad', 'bim'],
     slug: 'tekla-structures-2026',
     name: 'Tekla Structures 2026',
     category: 'Engenharia e Arquitetura',
@@ -1589,7 +1676,7 @@ export const products: Product[] = [
   },
   {
     id: 'vray_7',
-    keywords: ['adobe', 'corel', 'design', 'render', '3d', 'vray', 'sketchup', 'revit', 'rhino'],
+    keywords: ['design', 'render', '3d', 'vray', 'sketchup', 'revit', 'rhino'],
     slug: 'vray-7-windows',
     name: 'Chaos V-Ray 7',
     category: 'Design e Criatividade',
@@ -1652,7 +1739,7 @@ export const products: Product[] = [
   },
   {
     id: 'enscape',
-    keywords: ['adobe', 'corel', 'design', 'render', '3d'],
+    keywords: ['design', 'render', '3d'],
     slug: 'chaos-enscape-windows',
     name: 'Chaos Enscape (Windows)',
     category: 'Design e Criatividade',
@@ -1682,33 +1769,21 @@ export const products: Product[] = [
   },
   {
     id: 'promob_professional_2025',
-    keywords: ['promob', 'marcenaria', 'moveis', 'planejados', 'cut pro', 'real scene', 'interiores', '2024', '2026', 'v5.60.44.0'],
+    keywords: ['promob', 'promob plus', 'marcenaria', 'moveis', 'planejados', 'cut pro', 'real scene', 'interiores', '2026', 'professional', 'v5.60.44.0'],
     slug: 'promob-plus-professional-2026',
-    name: 'Promob Plus',
+    name: 'Promob Plus 2026 Professional',
     category: 'Marcenaria e Móveis Planejados',
     compatibility: 'Windows',
-    version: '2024 Enterprise & 2026 Professional (v5.60.44.0)',
+    version: '2026 Professional',
     description: 'Modulação avançada para móveis planejados com Real Scene 2.0, Cut Pro 2026 integrado e catálogo 3D que se atualiza toda semana.',
-    longDescription: 'O Promob Plus é a solução profissional definitiva para marcenarias, projetistas de móveis planejados e designers de interiores. Disponível nas edições 2024 Enterprise (com Cut Pro e Real Scene 1.0) e a mais recente 2026 Professional v5.60.44.0 (com Real Scene 2.0, Cut Pro 2026 integrado, Revest e catálogo 3D dinâmico que se atualiza semanalmente com novas bibliotecas de acabamentos, ferragens e modulações), oferecendo detalhamento técnico completo e alta precisão para seus projetos com ativação vitalícia.',
-    price: 137.90,
-    originalPrice: 234.90,
-    checkoutUrl: 'https://pay.cakto.com.br/fvvtpwg',
+    longDescription: 'O Promob Plus 2026 Professional (v5.60.44.0) é a solução profissional para marcenarias, projetistas de móveis planejados e designers de interiores. Traz Real Scene 2.0, Cut Pro 2026 integrado, Revest e catálogo 3D dinâmico que se atualiza semanalmente com novas bibliotecas de acabamentos, ferragens e modulações, com detalhamento técnico completo e ativação vitalícia.',
+    price: 349.90,
+    originalPrice: 489.00,
+    checkoutUrl: 'https://pay.cakto.com.br/aaddsnu',
     imageUrl: "/images/products/promob-card-5-20261111.webp",
     ean13: '8388917966100',
     mpn: 'PRMB-PLUS-WW2026-C2',
     licenseOptions: [
-      {
-        quantity: 20241,
-        label: 'Windows - 2024 Enterprise',
-        platform: 'Windows',
-        year: '2024 Enterprise',
-        price: 137.90,
-        originalPrice: 234.90,
-        checkoutUrl: 'https://pay.cakto.com.br/fvvtpwg',
-        internationalCheckoutUrl: 'https://pay.cakto.com.br/m2hsa5x',
-        downloadSlug: 'promob-plus-enterprise-2024',
-        imageUrl: "/images/products/promob-card-6-20261111.webp"
-      },
       {
         quantity: 20261,
         label: 'Windows - 2026 Professional (v5.60.44.0)',
@@ -1725,10 +1800,56 @@ export const products: Product[] = [
     ],
     notes: 'Nota: A ativação é válida para uso vitalício local.',
     features: [
-      'Disponível nas versões 2024 Enterprise e a nova 2026 Professional (v5.60.44.0)',
+      'Edição 2026 Professional (v5.60.44.0)',
       'Motor de renderização fotorrealista Real Scene 2.0 integrado',
       'Catálogo 3D dinâmico que se atualiza semanalmente com novas bibliotecas e itens',
       'Módulo Cut Pro 2026 integrado para otimização e plano de corte de chapas',
+      'Biblioteca de modulação 3D completa para marcenaria e design de interiores',
+      'Versão completa e funcional com acesso vitalício sem mensalidades',
+      'Instalação assistida inclusa e suporte remoto quando necessário',
+      'Entrega automática no e-mail após a confirmação do pagamento'
+    ],
+    requirements: {
+      os: 'Windows 10 ou 11 (64-bits)',
+      cpu: 'Intel Core i5 / AMD Ryzen 5 ou superior',
+      ram: '8 GB (Recomendado: 16 GB)',
+      gpu: 'Placa dedicada com suporte a OpenGL (NVIDIA GeForce de 2 GB VRAM ou superior)',
+      storage: '5 GB de espaço livre'
+    }
+  },
+  {
+    id: 'promob_enterprise_2024',
+    keywords: ['promob', 'promob plus', 'marcenaria', 'moveis', 'planejados', 'cut pro', 'real scene', 'interiores', '2024', 'enterprise'],
+    slug: 'promob-plus-enterprise-2024',
+    name: 'Promob Plus 2024 Enterprise',
+    category: 'Marcenaria e Móveis Planejados',
+    compatibility: 'Windows',
+    version: '2024 Enterprise',
+    description: 'Modulação avançada para móveis planejados com Cut Pro e Real Scene 1.0, para projeto, renderização e plano de corte.',
+    longDescription: 'O Promob Plus 2024 Enterprise é a solução profissional para marcenarias, projetistas de móveis planejados e designers de interiores. Traz Cut Pro e Real Scene 1.0, com detalhamento técnico completo, alta precisão nos projetos e ativação vitalícia.',
+    price: 137.90,
+    originalPrice: 234.90,
+    checkoutUrl: 'https://pay.cakto.com.br/fvvtpwg',
+    imageUrl: "/images/products/promob-card-6-20261111.webp",
+    licenseOptions: [
+      {
+        quantity: 20241,
+        label: 'Windows - 2024 Enterprise',
+        platform: 'Windows',
+        year: '2024 Enterprise',
+        price: 137.90,
+        originalPrice: 234.90,
+        checkoutUrl: 'https://pay.cakto.com.br/fvvtpwg',
+        internationalCheckoutUrl: 'https://pay.cakto.com.br/m2hsa5x',
+        downloadSlug: 'promob-plus-enterprise-2024',
+        imageUrl: "/images/products/promob-card-6-20261111.webp"
+      }
+    ],
+    notes: 'Nota: A ativação é válida para uso vitalício local.',
+    features: [
+      'Edição 2024 Enterprise',
+      'Renderização com Real Scene 1.0',
+      'Cut Pro para otimização e plano de corte de chapas',
       'Biblioteca de modulação 3D completa para marcenaria e design de interiores',
       'Versão completa e funcional com acesso vitalício sem mensalidades',
       'Instalação assistida inclusa e suporte remoto quando necessário',
@@ -2316,7 +2437,7 @@ export const products: Product[] = [
   },
   {
     id: 'windows_11_pro',
-    keywords: ['microsoft', 'office', 'windows', 'design', 'video'],
+    keywords: ['microsoft', 'windows'],
     slug: 'windows-11-pro',
     name: 'Windows 11 Pro',
     category: 'Chaves de Ativação',
@@ -2375,7 +2496,7 @@ export const products: Product[] = [
   },
   {
     id: 'windows_10_pro',
-    keywords: ['microsoft', 'office', 'windows', 'design', 'video'],
+    keywords: ['microsoft', 'windows'],
     slug: 'windows-10-pro',
     name: 'Windows 10 Pro',
     category: 'Chaves de Ativação',
@@ -2588,6 +2709,16 @@ export const products: Product[] = [
   }
 ];
 
+/** Editions that became their own product: keeps carts saved before the split working. */
+export function currentProductSlug(slug: string, licenseQuantity?: number): string {
+  if (slug === 'archicad-30-bra') {
+    if (licenseQuantity === 281 || licenseQuantity === 282) return 'archicad-28';
+    if (licenseQuantity === 291) return 'archicad-29';
+  }
+  if (slug === 'promob-plus-professional-2026' && licenseQuantity === 20241) return 'promob-plus-enterprise-2024';
+  return slug;
+}
+
 export function getProductBySlug(slug: string): Product | undefined {
   if (slug === 'vectric-aspire' || slug === 'vectric-aspire-pro' || slug === 'aspire' || slug === 'vectric' || slug === 'aspire-12-5' || slug === 'aspire-12-5-pro' || slug === 'vectric-aspire-12-5-pro') {
     return products.find(p => p.slug === 'vectric-aspire-pro-12-5');
@@ -2616,10 +2747,16 @@ export function getProductBySlug(slug: string): Product | undefined {
   if (slug === 'coreldraw-graphics-suite-2026-macos' || slug === 'coreldraw-graphics-suite' || slug === 'coreldraw') {
     return products.find(p => p.slug === 'coreldraw-graphics-suite-2026');
   }
-  if (slug === 'promob-plus-enterprise-2024' || slug === 'promob-plus-professional-2025' || slug === 'promob-plus' || slug === 'promob') {
+  if (slug === 'promob-plus-professional-2025' || slug === 'promob-plus' || slug === 'promob') {
     return products.find(p => p.slug === 'promob-plus-professional-2026');
   }
-  if (slug === 'archicad-29-bra' || slug === 'archicad-28-bra' || slug === 'archicad' || slug === 'graphisoft-archicad') {
+  if (slug === 'archicad-28-bra' || slug === 'archicad-28-bra-macos') {
+    return products.find(p => p.slug === 'archicad-28');
+  }
+  if (slug === 'archicad-29-bra' || slug === 'archicad-29-int-macos') {
+    return products.find(p => p.slug === 'archicad-29');
+  }
+  if (slug === 'archicad' || slug === 'archicad-30' || slug === 'graphisoft-archicad') {
     return products.find(p => p.slug === 'archicad-30-bra');
   }
   if (slug === 'rhinoceros-8' || slug === 'rhinoceros-8-mac' || slug === 'rhino-8-mac' || slug === 'rhino-8' || slug === 'rhino-9' || slug === 'rhino' || slug === 'rhinoceros') {

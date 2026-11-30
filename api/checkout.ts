@@ -1,5 +1,5 @@
 import { createCardOrder } from './_infinitepay.js';
-import { products } from './_products.js';
+import { currentProductSlug, products } from './_products.js';
 import { MAX_ORDER_BUMPS, orderBumpPrice } from '../src/data/orderBumps.js';
 import { getEfiInstance, getEfiChargesInstance, isMockMode } from './_efi.js';
 import { sendConfirmationEmail } from './_email.js';
@@ -55,7 +55,7 @@ export default async function handler(req: any, res: any) {
   // Preserve requests from carts created before the Parallels catalog update.
   checkoutItems = checkoutItems.map(item => item.slug === 'parallels-desktop-26'
     ? { ...item, slug: 'parallels-desktop-27', licenseQuantity: item.licenseQuantity ?? 26 }
-    : item);
+    : { ...item, slug: currentProductSlug(item.slug, item.licenseQuantity) });
 
   // Find all products in local DB
   const matchedProducts: any[] = [];
