@@ -1,21 +1,18 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Check, Volume2, VolumeX, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
-import { playCoin, playGiftOpen, promoSoundMuted, setPromoSoundMuted } from '../utils/promoSound';
 import './DecemberPixPromo.css';
 
 /*
  * December promotion: 5% off any Pix purchase.
- * The pop-up opens by itself once per visit, 3 seconds in. Once closed, a round gift button waits on the
- * left side to open it again; its X hides it for the rest of the visit.
+ * Every page load starts it again: the pop-up opens by itself 3 seconds in. Once closed, a round gift
+ * button waits on the left side to open it again; its X hides it until the page is loaded again.
  * Shown only in December, to visitors paying in reais, and never during payment.
  */
 
-const SEEN_KEY = 'c2_dez_pix_seen';
-const HIDE_KEY = 'c2_dez_pix_fab_off';
 const HIDDEN_ON = ['/checkout', '/pagamento-cartao', '/obrigado'];
 
 const COPY = {
@@ -28,8 +25,6 @@ const COPY = {
     cta: 'Escolher meu software',
     later: 'Agora não',
     close: 'Fechar',
-    soundOn: 'Ligar o som',
-    soundOff: 'Desligar o som',
     replay: 'Abrir o presente de novo',
     tab: 'Abrir o presente: 5% de desconto no Pix',
     hide: 'Esconder o presente',
@@ -45,8 +40,6 @@ const COPY = {
     cta: 'Choose my software',
     later: 'Not now',
     close: 'Close',
-    soundOn: 'Turn sound on',
-    soundOff: 'Turn sound off',
     replay: 'Open the gift again',
     tab: 'Open the gift: 5% off with Pix',
     hide: 'Hide the gift',
@@ -62,8 +55,6 @@ const COPY = {
     cta: 'Elegir mi software',
     later: 'Ahora no',
     close: 'Cerrar',
-    soundOn: 'Activar sonido',
-    soundOff: 'Desactivar sonido',
     replay: 'Abrir el regalo otra vez',
     tab: 'Abrir el regalo: 5% de descuento con Pix',
     hide: 'Ocultar el regalo',
@@ -74,35 +65,6 @@ const COPY = {
 
 const daysLeft = (now: Date) => Math.max(1, Math.ceil((new Date(now.getFullYear(), 11, 31, 23, 59, 59).getTime() - now.getTime()) / 86_400_000));
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-
-function readSeen() {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-function readHidden() {
-  try {
-    return sessionStorage.getItem(HIDE_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-function markHidden() {
-  try {
-    sessionStorage.setItem(HIDE_KEY, '1');
-  } catch {
-    /* hidden on this page only */
-  }
-}
-function markSeen() {
-  try {
-    sessionStorage.setItem(SEEN_KEY, '1');
-  } catch {
-    /* the tab still appears for this page */
-  }
-}
 
 /** The gift box. The lid is its own group so it can lift. */
 export function GiftBox({ className = '' }: { className?: string }) {
@@ -218,9 +180,9 @@ export function DecemberPixPromo() {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [opened, setOpened] = useState(false);
-  const [seen, setSeen] = useState(readSeen);
-  const [hidden, setHidden] = useState(readHidden);
-  const [muted, setMuted] = useState(promoSoundMuted);
+  const [seen, setSeen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const autoOpened = useRef(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLButtonElement>(null);
@@ -229,13 +191,12 @@ export function DecemberPixPromo() {
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  // The gift shakes, then the lid flies off with confetti and the sound.
+  // The gift shakes, then the lid flies off with confetti.
   const reveal = useCallback(() => {
     setOpened(false);
     later(() => {
       setOpened(true);
       burst(stageRef.current);
-      void playGiftOpen();
     }, reducedMotion() ? 0 : 720);
   }, []);
 
@@ -243,14 +204,16 @@ export function DecemberPixPromo() {
     setClosing(false);
     setOpen(true);
     setSeen(true);
-    markSeen();
     reveal();
   }, [reveal]);
 
-  // Opens by itself 3 seconds into the first page of the visit.
+  // Opens by itself 3 seconds after the page loads (each reload starts again).
   useEffect(() => {
-    if (!active || readSeen()) return;
-    const timer = window.setTimeout(show, 3000);
+    if (!active || autoOpened.current) return;
+    const timer = window.setTimeout(() => {
+      autoOpened.current = true;
+      show();
+    }, 3000);
     return () => clearTimeout(timer);
   }, [active, show]);
 
@@ -297,15 +260,7 @@ export function DecemberPixPromo() {
 
   if (!active) return null;
 
-  const toggleSound = () => {
-    const next = !muted;
-    setMuted(next);
-    setPromoSoundMuted(next);
-    if (!next) void playGiftOpen();
-  };
-
   const choose = () => {
-    void playCoin();
     close(() => navigate('/catalogo'));
   };
 
@@ -333,7 +288,6 @@ export function DecemberPixPromo() {
             aria-label={copy.hide}
             onClick={() => {
               setHidden(true);
-              markHidden();
             }}
           >
             <X size={14} strokeWidth={3} aria-hidden="true" />
@@ -351,9 +305,6 @@ export function DecemberPixPromo() {
             </div>
 
             <div className="dez-actions-top">
-              <button type="button" className="dez-icon-btn" onClick={toggleSound} aria-label={muted ? copy.soundOn : copy.soundOff} aria-pressed={!muted}>
-                {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-              </button>
               <button type="button" className="dez-icon-btn" onClick={() => close()} aria-label={copy.close}>
                 <X size={20} />
               </button>
