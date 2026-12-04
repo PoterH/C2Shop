@@ -399,3 +399,16 @@
   .dez-snow { display: none; }
   .dez-big, .dez-rays, .dez-stage .gift-lid, .dez-stage .gift-glow { transition: none !important; }
 }
+
+/* The tab's hello, played with its chime: a hop out of the edge and the lid popping. */
+.dez-tab[data-ring] { animation: dez-tab-ring 0.9s cubic-bezier(0.2, 1.5, 0.35, 1) both; }
+.dez-tab[data-ring] .gift-lid { animation: none; transform: translate(-3px, -16px) rotate(-18deg); transition: transform 0.35s cubic-bezier(0.2, 1.8, 0.4, 1); }
+.dez-tab[data-ring] .gift-glow { animation: none; opacity: 1; }
+.dez-tab[data-ring] .dez-spark { animation-duration: 0.9s; animation-delay: 0s; }
+@keyframes dez-tab-ring {
+  0% { transform: translateX(0) scale(1); }
+  35% { transform: translateX(14px) scale(1.08); }
+  60% { transform: translateX(4px) scale(1.02); }
+  100% { transform: translateX(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .dez-tab[data-ring] { animation: none; } }

@@ -4,12 +4,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Check, Volume2, VolumeX, X } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
-import { playCoin, playGiftOpen, promoSoundMuted, setPromoSoundMuted } from '../utils/promoSound';
+import { playCoin, playGiftOpen, playTabChime, promoSoundMuted, setPromoSoundMuted } from '../utils/promoSound';
 import './DecemberPixPromo.css';
 
 /*
  * December promotion: 5% off any Pix purchase.
- * The pop-up opens once per visit; once closed, a gift tab stays on the left edge and opens it again.
+ * Nothing opens by itself: a gift tab waits on the left edge and rings once per visit (as soon as the
+ * browser allows sound). Clicking it opens the pop-up.
  * Shown only in December, to visitors paying in reais, and never during payment.
  */
 
@@ -30,7 +31,7 @@ const COPY = {
     soundOff: 'Desligar o som',
     replay: 'Abrir o presente de novo',
     tab: 'Abrir o presente: 5% de desconto no Pix',
-    tabTag: 'no Pix',
+    tabTag: 'OFF',
     days: (n: number) => (n <= 1 ? 'Último dia' : `Faltam ${n} dias`),
   },
   en: {
@@ -46,7 +47,7 @@ const COPY = {
     soundOff: 'Turn sound off',
     replay: 'Open the gift again',
     tab: 'Open the gift: 5% off with Pix',
-    tabTag: 'Pix',
+    tabTag: 'OFF',
     days: (n: number) => (n <= 1 ? 'Last day' : `${n} days left`),
   },
   es: {
@@ -62,7 +63,7 @@ const COPY = {
     soundOff: 'Desactivar sonido',
     replay: 'Abrir el regalo otra vez',
     tab: 'Abrir el regalo: 5% de descuento con Pix',
-    tabTag: 'con Pix',
+    tabTag: 'OFF',
     days: (n: number) => (n <= 1 ? 'Último día' : `Faltan ${n} días`),
   },
 };
@@ -199,7 +200,8 @@ export function DecemberPixPromo() {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [opened, setOpened] = useState(false);
-  const [tabReady, setTabReady] = useState(readSeen);
+  const [ringing, setRinging] = useState(false);
+  const rung = useRef(false);
   const [muted, setMuted] = useState(promoSoundMuted);
   const stageRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -222,16 +224,36 @@ export function DecemberPixPromo() {
   const show = useCallback(() => {
     setClosing(false);
     setOpen(true);
+    rung.current = true;
     markSeen();
     reveal();
   }, [reveal]);
 
-  // Opens by itself shortly after the first page of the visit has drawn.
+  // The tab rings once per visit. Browsers mute a page until its first click or key,
+  // so if the first try is refused it rings again on that first touch of the page.
   useEffect(() => {
     if (!active || readSeen()) return;
-    const timer = window.setTimeout(show, 900);
-    return () => clearTimeout(timer);
-  }, [active, show]);
+    let stopped = false;
+    const ring = async (event?: Event) => {
+      if (stopped || rung.current) return;
+      // A first click on the gift itself opens the pop-up, which has its own sound.
+      if (event?.target instanceof Element && event.target.closest('.dez-tab')) return;
+      if (!(await playTabChime()) || stopped || rung.current) return;
+      rung.current = true;
+      markSeen();
+      setRinging(true);
+      window.setTimeout(() => setRinging(false), 1400);
+    };
+    const timer = window.setTimeout(ring, 1200);
+    window.addEventListener('pointerdown', ring, true);
+    window.addEventListener('keydown', ring, true);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+      window.removeEventListener('pointerdown', ring, true);
+      window.removeEventListener('keydown', ring, true);
+    };
+  }, [active]);
 
   const close = useCallback((after?: () => void) => {
     setClosing(true);
@@ -239,7 +261,6 @@ export function DecemberPixPromo() {
       setOpen(false);
       setClosing(false);
       setOpened(false);
-      setTabReady(true);
       after?.();
     }, reducedMotion() ? 0 : 260);
   }, []);
@@ -293,8 +314,8 @@ export function DecemberPixPromo() {
 
   return createPortal(
     <>
-      {tabReady && !open && (
-        <button type="button" className="dez-tab" onClick={show} aria-label={copy.tab}>
+      {!open && (
+        <button type="button" className="dez-tab" data-ring={ringing || undefined} onClick={show} aria-label={copy.tab}>
           <span className="dez-tab-halo" aria-hidden="true" />
           <span className="dez-tab-gift" aria-hidden="true">
             <GiftBox className="dez-tab-svg" />
