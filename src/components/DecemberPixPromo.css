@@ -3,15 +3,15 @@
 .dez-overlay {
   --dez-gold: #f6c84c;
   --dez-gold-deep: #e0a21d;
-  --dez-pine: #0b2c24;
-  --dez-mint: #bfe9dc;
+  --dez-pine: #062a78;
+  --dez-mint: #cfe5ff;
   position: fixed;
   inset: 0;
   z-index: 90;
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgb(4 12 10 / 0.64);
+  background: rgb(3 10 30 / 0.64);
   backdrop-filter: blur(6px);
   animation: dez-fade 0.24s ease-out both;
 }
@@ -29,7 +29,7 @@
   color: #f1f7f4;
   background:
     radial-gradient(70% 60% at 22% 30%, rgb(255 205 90 / 0.16), transparent 70%),
-    radial-gradient(120% 100% at 15% 0%, #165643 0%, #0c3127 46%, #061814 100%);
+    radial-gradient(120% 100% at 15% 0%, #0a7fe0 0%, #0450c4 46%, #022a7a 100%);
   border: 1px solid rgb(246 200 76 / 0.38);
   box-shadow:
     0 40px 90px -30px rgb(0 0 0 / 0.7),
@@ -193,7 +193,7 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--dez-mint, #bfe9dc);
+  color: var(--dez-mint, #cfe5ff);
   background: rgb(255 255 255 / 0.06);
   border: 1px solid rgb(255 255 255 / 0.12);
 }
@@ -215,10 +215,10 @@
   text-wrap: balance;
 }
 .dez-title .dez-gold { font-size: 1.12em; }
-.dez-body { margin: 0; max-width: 40ch; font-size: 16px; line-height: 1.55; color: rgb(226 240 234 / 0.84); }
+.dez-body { margin: 0; max-width: 40ch; font-size: 16px; line-height: 1.55; color: rgb(226 236 252 / 0.88); }
 .dez-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; }
-.dez-facts li { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: #e6f2ed; }
-.dez-facts svg { box-sizing: content-box; padding: 3px; border-radius: 50%; color: #052016; background: #2fd08a; }
+.dez-facts li { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: #eaf2ff; }
+.dez-facts svg { box-sizing: content-box; padding: 3px; border-radius: 50%; color: #032a6e; background: #7cc4ff; }
 .dez-buttons { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 6px; }
 .dez-cta {
   position: relative;
@@ -272,8 +272,8 @@
   padding: 0;
   border-radius: 50%;
   border: 2px solid rgb(246 200 76 / 0.8);
-  background: radial-gradient(circle at 35% 28%, #23775d, #0b2c24 72%);
-  box-shadow: 0 18px 40px -12px rgb(6 24 20 / 0.75), 0 0 30px -4px rgb(246 200 76 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  background: radial-gradient(circle at 35% 28%, #1a8ff0, #0346b8 72%);
+  box-shadow: 0 18px 40px -12px rgb(3 20 70 / 0.6), 0 0 30px -4px rgb(246 200 76 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.18);
   cursor: pointer;
   transition: transform 0.22s cubic-bezier(0.2, 1.4, 0.35, 1);
 }
