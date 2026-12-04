@@ -18,6 +18,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage').then(module => ({ defau
 const FAQPage = lazy(() => import('./pages/FAQPage').then(module => ({ default: module.FAQPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then(module => ({ default: module.TermsPage })));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then(module => ({ default: module.PrivacyPage })));
+const DecemberPixPromo = lazy(() => import('./components/DecemberPixPromo').then(module => ({ default: module.DecemberPixPromo })));
 const ThankYouPage = lazy(() => import('./pages/ThankYouPage').then(module => ({ default: module.ThankYouPage })));
 
 import { CartProvider } from './context/CartContext';
@@ -90,6 +91,7 @@ return (
             <Footer />
             <CartDrawer />
             <LiveChat />
+            <Suspense fallback={null}><DecemberPixPromo /></Suspense>
 
             {/* Cart Drawer */}
 

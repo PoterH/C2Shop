@@ -1,0 +1,401 @@
+/* December Pix promotion: pop-up and the gift tab on the left edge. */
+
+.dez-overlay {
+  --dez-gold: #f6c84c;
+  --dez-gold-deep: #e0a21d;
+  --dez-pine: #0b2c24;
+  --dez-mint: #bfe9dc;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(4 12 10 / 0.64);
+  backdrop-filter: blur(6px);
+  animation: dez-fade 0.24s ease-out both;
+}
+.dez-overlay[data-closing] { animation: dez-fade-out 0.24s ease-in both; }
+.dez-overlay[data-closing] .dez-card { animation: dez-card-out 0.24s ease-in both; }
+
+.dez-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  width: min(880px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  border-radius: 28px;
+  color: #f1f7f4;
+  background:
+    radial-gradient(70% 60% at 22% 30%, rgb(255 205 90 / 0.16), transparent 70%),
+    radial-gradient(120% 100% at 15% 0%, #165643 0%, #0c3127 46%, #061814 100%);
+  border: 1px solid rgb(246 200 76 / 0.38);
+  box-shadow:
+    0 40px 90px -30px rgb(0 0 0 / 0.7),
+    0 0 0 6px rgb(246 200 76 / 0.06),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+  font-family: var(--font-sans);
+  animation: dez-card-in 0.6s cubic-bezier(0.2, 1.25, 0.35, 1) both;
+}
+
+/* Snow drifting over the whole card. */
+.dez-snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dez-snow i {
+  position: absolute;
+  top: -12px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  animation: dez-snow linear infinite;
+}
+
+.dez-actions-top { position: absolute; top: 12px; right: 12px; z-index: 6; display: flex; gap: 6px; }
+.dez-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  transition: background 0.18s, transform 0.18s;
+}
+.dez-icon-btn:hover { background: rgb(255 255 255 / 0.17); }
+.dez-icon-btn:active { transform: scale(0.94); }
+.dez-icon-btn:focus-visible, .dez-cta:focus-visible, .dez-later:focus-visible, .dez-gift-btn:focus-visible, .dez-tab:focus-visible {
+  outline: 3px solid var(--dez-gold, #f6c84c);
+  outline-offset: 3px;
+}
+
+/* ---------- The stage: rays, the big 5% and the gift ---------- */
+.dez-stage {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 46px;
+}
+.dez-rays {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -320px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgb(255 222 130 / 0.2) 0deg 5deg, transparent 5deg 18deg);
+  mask: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.6) 30%, transparent 62%);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.6s ease-out, transform 0.9s cubic-bezier(0.2, 1, 0.3, 1);
+  animation: dez-spin 22s linear infinite;
+}
+.dez-stage[data-open] .dez-rays { opacity: 1; transform: scale(1); }
+
+.dez-big {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  display: flex;
+  align-items: flex-start;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  transform: translate(-50%, 90px) scale(0.25);
+  opacity: 0;
+  filter: drop-shadow(0 10px 24px rgb(255 186 40 / 0.45));
+  transition: transform 0.85s cubic-bezier(0.18, 1.6, 0.4, 1) 0.1s, opacity 0.3s ease-out 0.1s;
+  pointer-events: none;
+  z-index: 2;
+}
+.dez-stage[data-open] .dez-big { transform: translate(-50%, 0) scale(1); opacity: 1; }
+.dez-big-num, .dez-big-pct, .dez-gold {
+  background: linear-gradient(100deg, #b8780b 0%, #ffd75e 28%, #fff9dc 44%, #ffd75e 58%, #c98a12 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: dez-shine 3.4s ease-in-out infinite;
+}
+.dez-big-num { font-size: 150px; }
+.dez-big-pct { font-size: 78px; margin-top: 10px; }
+.dez-big-off {
+  position: absolute;
+  right: -18px;
+  bottom: -14px;
+  padding: 6px 10px 5px;
+  border-radius: 10px;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: linear-gradient(180deg, #ff4d63, #c8152f);
+  box-shadow: 0 8px 18px -6px rgb(200 21 47 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  transform: rotate(-8deg);
+}
+
+.dez-gift-btn {
+  position: relative;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 24px;
+  transition: transform 0.2s;
+}
+.dez-gift-btn:hover { transform: translateY(-3px); }
+.dez-gift-btn:active { transform: scale(0.97); }
+.dez-gift { display: block; width: 200px; height: 200px; overflow: visible; }
+.dez-stage:not([data-open]) .dez-gift { animation: dez-shake 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+.dez-floor {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  width: 190px;
+  height: 22px;
+  margin-left: -95px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.5), transparent);
+}
+
+.gift-lid, .gift-glow { transform-box: fill-box; }
+.gift-lid { transform-origin: 50% 100%; }
+.gift-glow { transform-origin: 50% 50%; opacity: 0; }
+.dez-stage .gift-lid { transition: transform 0.75s cubic-bezier(0.2, 1.55, 0.35, 1); }
+.dez-stage .gift-glow { transition: opacity 0.4s, transform 0.6s cubic-bezier(0.2, 1.4, 0.4, 1); transform: scale(0.4); }
+.dez-stage[data-open] .gift-lid { transform: translate(-34px, -40px) rotate(-30deg); }
+.dez-stage[data-open] .gift-glow { opacity: 1; transform: scale(1.25); }
+
+.dez-confetti { position: absolute; left: 50%; bottom: 150px; z-index: 4; pointer-events: none; }
+.dez-confetti i { position: absolute; width: 8px; height: 8px; border-radius: 2px; margin: -4px; will-change: transform, opacity; }
+
+/* ---------- Text side ---------- */
+.dez-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 56px 48px 44px 8px;
+}
+.dez-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 8px 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dez-mint, #bfe9dc);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+.dez-days {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2a1a00;
+  background: linear-gradient(180deg, #ffe28a, #f6c84c);
+}
+.dez-title {
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #fff;
+  text-wrap: balance;
+}
+.dez-title .dez-gold { font-size: 1.12em; }
+.dez-body { margin: 0; max-width: 40ch; font-size: 16px; line-height: 1.55; color: rgb(226 240 234 / 0.84); }
+.dez-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; }
+.dez-facts li { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: #e6f2ed; }
+.dez-facts svg { box-sizing: content-box; padding: 3px; border-radius: 50%; color: #052016; background: #2fd08a; }
+.dez-buttons { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 6px; }
+.dez-cta {
+  position: relative;
+  overflow: hidden;
+  min-height: 56px;
+  padding: 0 30px;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #2a1a00;
+  background: linear-gradient(180deg, #ffe590 0%, #f6c84c 55%, #e0a21d 100%);
+  box-shadow: 0 14px 32px -10px rgb(246 200 76 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.75), inset 0 -2px 0 rgb(150 90 0 / 0.25);
+  transition: transform 0.18s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.18s;
+}
+.dez-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.75) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: dez-sweep 3.2s ease-in-out 1.4s infinite;
+}
+.dez-cta span { position: relative; z-index: 1; }
+.dez-cta:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -12px rgb(246 200 76 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.75); }
+.dez-cta:active { transform: translateY(1px) scale(0.985); }
+.dez-later {
+  min-height: 44px;
+  padding: 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.72);
+  text-underline-offset: 4px;
+  transition: color 0.18s;
+}
+.dez-later:hover { color: #fff; text-decoration: underline; }
+
+/* ---------- Gift tab on the left edge ---------- */
+.dez-tab {
+  position: fixed;
+  left: 0;
+  top: 56%;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 94px;
+  padding: 12px 8px 12px 6px;
+  border-radius: 0 26px 26px 0;
+  border: 1px solid rgb(246 200 76 / 0.6);
+  border-left: 0;
+  background: radial-gradient(90% 70% at 40% 30%, #1d6650, #0b2c24 70%);
+  box-shadow: 0 18px 40px -12px rgb(6 24 20 / 0.75), 0 0 26px -4px rgb(246 200 76 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.15);
+  cursor: pointer;
+  animation: dez-tab-in 0.75s cubic-bezier(0.2, 1.4, 0.35, 1) both;
+  transition: transform 0.22s cubic-bezier(0.2, 1, 0.3, 1);
+}
+.dez-tab:hover { transform: translateX(5px); }
+.dez-tab:active { transform: translateX(2px) scale(0.97); }
+.dez-tab-halo {
+  position: absolute;
+  inset: -1px -1px -1px 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: dez-halo 3.2s ease-out infinite;
+}
+.dez-tab-gift { position: relative; display: block; width: 70px; height: 70px; }
+.dez-tab-svg { width: 100%; height: 100%; overflow: visible; }
+.dez-tab .gift-lid { animation: dez-lid-hop 3.2s cubic-bezier(0.3, 1.6, 0.5, 1) infinite; }
+.dez-tab .gift-glow { animation: dez-glow 3.2s ease-out infinite; }
+.dez-tab:hover .gift-lid { animation: none; transform: translate(-2px, -12px) rotate(-14deg); transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.dez-tab:hover .gift-glow { animation: none; opacity: 1; }
+.dez-spark {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 6px;
+  height: 6px;
+  background: #ffe28a;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  animation: dez-spark 3.2s ease-out infinite;
+}
+.dez-spark.s1 { --x: -16px; --y: -24px; }
+.dez-spark.s2 { --x: 2px; --y: -30px; animation-delay: 0.08s; width: 8px; height: 8px; }
+.dez-spark.s3 { --x: 17px; --y: -22px; animation-delay: 0.16s; }
+.dez-tab-label { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.dez-tab-label strong {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #fff3c2, #f6c84c 60%, #e0a21d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dez-tab-label span { margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #bfe9dc; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 719px) {
+  .dez-overlay { padding: 12px; align-items: end; }
+  .dez-card { grid-template-columns: 1fr; max-height: calc(100dvh - 24px); overflow-y: auto; border-radius: 26px; }
+  .dez-stage { min-height: 300px; padding-bottom: 26px; }
+  .dez-stage[data-open] .gift-lid { transform: translate(-50px, -10px) rotate(-38deg); }
+  .dez-gift { width: 150px; height: 150px; }
+  .dez-floor { bottom: 22px; width: 150px; margin-left: -75px; }
+  .dez-big { top: 58px; }
+  .dez-big-num { font-size: 108px; }
+  .dez-big-pct { font-size: 56px; margin-top: 6px; }
+  .dez-big-off { font-size: 15px; right: -14px; bottom: -10px; }
+  .dez-rays { top: 44%; }
+  .dez-confetti { bottom: 110px; }
+  .dez-content { padding: 0 22px 22px; gap: 14px; }
+  .dez-title { font-size: 27px; }
+  .dez-body { font-size: 15px; }
+  .dez-buttons { flex-direction: column; align-items: stretch; gap: 4px; }
+  .dez-cta { width: 100%; }
+  .dez-tab { width: 74px; padding: 10px 6px 10px 4px; border-radius: 0 22px 22px 0; }
+  .dez-tab-gift { width: 54px; height: 54px; }
+  .dez-tab-label strong { font-size: 20px; }
+  .dez-tab-label span { font-size: 10px; }
+}
+@media (max-width: 719px) and (max-height: 700px) {
+  .dez-stage { min-height: 250px; }
+  .dez-big { top: 50px; }
+  .dez-gift { width: 120px; height: 120px; }
+  .dez-big-num { font-size: 84px; }
+  .dez-big-pct { font-size: 44px; }
+}
+
+/* ---------- Motion ---------- */
+@keyframes dez-fade { from { opacity: 0; } }
+@keyframes dez-fade-out { to { opacity: 0; } }
+@keyframes dez-card-in { from { opacity: 0; transform: translateY(28px) scale(0.92); } }
+@keyframes dez-card-out { to { opacity: 0; transform: translateY(12px) scale(0.96); } }
+@keyframes dez-spin { to { rotate: 360deg; } }
+@keyframes dez-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@keyframes dez-sweep { 0% { transform: translateX(-120%); } 40%, 100% { transform: translateX(120%); } }
+@keyframes dez-snow {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(24px, 720px, 0); }
+}
+@keyframes dez-shake {
+  0% { transform: rotate(0) scale(1); }
+  15% { transform: rotate(-7deg) scale(1.03); }
+  30% { transform: rotate(6deg) scale(1.05); }
+  45% { transform: rotate(-5deg) scale(1.06); }
+  60% { transform: rotate(4deg) scale(1.07); }
+  75% { transform: rotate(-2deg) scale(1.08) translateY(4px); }
+  100% { transform: rotate(0) scale(1); }
+}
+@keyframes dez-tab-in {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(0); }
+}
+@keyframes dez-lid-hop {
+  0%, 60%, 74%, 86%, 100% { transform: translate(0, 0) rotate(0); }
+  66% { transform: translate(-1px, -9px) rotate(-11deg); }
+  80% { transform: translate(-1px, -5px) rotate(-6deg); }
+}
+@keyframes dez-glow {
+  0%, 60%, 92%, 100% { opacity: 0; transform: scale(0.6); }
+  68% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes dez-spark {
+  0%, 62% { opacity: 0; transform: translate(-50%, 0) scale(0.4); }
+  68% { opacity: 1; }
+  88%, 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), var(--y)) scale(1) rotate(90deg); }
+}
+@keyframes dez-halo {
+  0%, 60% { box-shadow: 0 0 0 0 rgb(246 200 76 / 0.55); }
+  90%, 100% { box-shadow: 0 0 0 12px rgb(246 200 76 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dez-overlay, .dez-card, .dez-tab, .dez-rays, .dez-cta::after, .dez-big-num, .dez-big-pct, .dez-gold,
+  .dez-tab .gift-lid, .dez-tab .gift-glow, .dez-spark, .dez-tab-halo, .dez-stage .dez-gift { animation: none !important; }
+  .dez-snow { display: none; }
+  .dez-big, .dez-rays, .dez-stage .gift-lid, .dez-stage .gift-glow { transition: none !important; }
+}
