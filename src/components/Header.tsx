@@ -25,6 +25,7 @@ import { useCurrency, CURRENCIES, type CurrencyCode } from '../context/CurrencyC
 import { useLanguage } from '../context/LanguageContext';
 import { products } from '../data/products';
 import { galleryImageSource } from '../data/galleryImages';
+import { BrandLogo } from './BrandLogo';
 import { catalogLink } from '../data/catalogNavigation';
 
 /* ============================================================================
@@ -807,13 +808,7 @@ const HeaderContent: React.FC = () => {
             <>
               {/* Left: Brand Logo + Name (Proportioned & aligned like PrimeLicense) */}
               <Link to="/" className="flex items-center gap-2.5 group shrink-0 whitespace-nowrap">
-                <div className="brand-logo relative shrink-0">
-                  <img
-                    src="/images/logo.webp"
-                    alt="Logo C2Tech"
-                    className="relative z-10 w-9 h-9 xl:w-12 xl:h-12 rounded-xl object-cover shadow-2xs transition-transform duration-300 group-hover:scale-105 shrink-0"
-                  />
-                </div>
+                <BrandLogo className="w-9 h-9 xl:w-12 xl:h-12" alt="Logo C2Tech" imgClassName="transition-transform duration-300 group-hover:scale-105" />
                 <div className="flex flex-col justify-center">
                   <span className="font-display font-black text-[21px] xl:text-[30px] text-slate-900 tracking-tight leading-none">
                     C2Tech
@@ -1130,9 +1125,7 @@ const HeaderContent: React.FC = () => {
             {/* Drawer Top Header with Logo and Close Button */}
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="brand-logo relative shrink-0">
-                  <img src="/images/logo.webp" alt="C2Tech" className="relative z-10 w-7 h-7 rounded-lg object-cover" />
-                </div>
+                <BrandLogo className="w-7 h-7" alt="C2Tech" />
                 <span className="font-display font-black text-slate-900 text-lg">C2Tech</span>
               </div>
               <button

@@ -1610,3 +1610,6 @@ h1 {
 /* Phone search page: the page itself scrolls, not the suggestion list. */
 .mobile-search-results ul{max-height:none}
 .mobile-search-page .mobile-search-results button{padding:12px 16px}
+
+/* Logo with the Christmas hat: the picture is larger than the box so the hat sits over its top-left corner. */
+.brand-logo-hat{position:absolute;left:-15.9%;top:-25%;width:115.9%;height:125%;max-width:none;z-index:10;transform-origin:63.7% 60%}
