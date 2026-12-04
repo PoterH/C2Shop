@@ -4,17 +4,18 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Check, Volume2, VolumeX, X } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
-import { playCoin, playGiftOpen, playTabChime, promoSoundMuted, setPromoSoundMuted } from '../utils/promoSound';
+import { playCoin, playGiftOpen, promoSoundMuted, setPromoSoundMuted } from '../utils/promoSound';
 import './DecemberPixPromo.css';
 
 /*
  * December promotion: 5% off any Pix purchase.
- * Nothing opens by itself: a gift tab waits on the left edge and rings once per visit (as soon as the
- * browser allows sound). Clicking it opens the pop-up.
+ * The pop-up opens by itself once per visit, 3 seconds in. Once closed, a round gift button waits on the
+ * left side to open it again; its X hides it for the rest of the visit.
  * Shown only in December, to visitors paying in reais, and never during payment.
  */
 
 const SEEN_KEY = 'c2_dez_pix_seen';
+const HIDE_KEY = 'c2_dez_pix_fab_off';
 const HIDDEN_ON = ['/checkout', '/pagamento-cartao', '/obrigado'];
 
 const COPY = {
@@ -31,6 +32,7 @@ const COPY = {
     soundOff: 'Desligar o som',
     replay: 'Abrir o presente de novo',
     tab: 'Abrir o presente: 5% de desconto no Pix',
+    hide: 'Esconder o presente',
     tabTag: 'OFF',
     days: (n: number) => (n <= 1 ? 'Último dia' : `Faltam ${n} dias`),
   },
@@ -47,6 +49,7 @@ const COPY = {
     soundOff: 'Turn sound off',
     replay: 'Open the gift again',
     tab: 'Open the gift: 5% off with Pix',
+    hide: 'Hide the gift',
     tabTag: 'OFF',
     days: (n: number) => (n <= 1 ? 'Last day' : `${n} days left`),
   },
@@ -63,6 +66,7 @@ const COPY = {
     soundOff: 'Desactivar sonido',
     replay: 'Abrir el regalo otra vez',
     tab: 'Abrir el regalo: 5% de descuento con Pix',
+    hide: 'Ocultar el regalo',
     tabTag: 'OFF',
     days: (n: number) => (n <= 1 ? 'Último día' : `Faltan ${n} días`),
   },
@@ -76,6 +80,20 @@ function readSeen() {
     return sessionStorage.getItem(SEEN_KEY) === '1';
   } catch {
     return false;
+  }
+}
+function readHidden() {
+  try {
+    return sessionStorage.getItem(HIDE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+function markHidden() {
+  try {
+    sessionStorage.setItem(HIDE_KEY, '1');
+  } catch {
+    /* hidden on this page only */
   }
 }
 function markSeen() {
@@ -200,8 +218,8 @@ export function DecemberPixPromo() {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [opened, setOpened] = useState(false);
-  const [ringing, setRinging] = useState(false);
-  const rung = useRef(false);
+  const [seen, setSeen] = useState(readSeen);
+  const [hidden, setHidden] = useState(readHidden);
   const [muted, setMuted] = useState(promoSoundMuted);
   const stageRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -224,36 +242,17 @@ export function DecemberPixPromo() {
   const show = useCallback(() => {
     setClosing(false);
     setOpen(true);
-    rung.current = true;
+    setSeen(true);
     markSeen();
     reveal();
   }, [reveal]);
 
-  // The tab rings once per visit. Browsers mute a page until its first click or key,
-  // so if the first try is refused it rings again on that first touch of the page.
+  // Opens by itself 3 seconds into the first page of the visit.
   useEffect(() => {
     if (!active || readSeen()) return;
-    let stopped = false;
-    const ring = async (event?: Event) => {
-      if (stopped || rung.current) return;
-      // A first click on the gift itself opens the pop-up, which has its own sound.
-      if (event?.target instanceof Element && event.target.closest('.dez-tab')) return;
-      if (!(await playTabChime()) || stopped || rung.current) return;
-      rung.current = true;
-      markSeen();
-      setRinging(true);
-      window.setTimeout(() => setRinging(false), 1400);
-    };
-    const timer = window.setTimeout(ring, 1200);
-    window.addEventListener('pointerdown', ring, true);
-    window.addEventListener('keydown', ring, true);
-    return () => {
-      stopped = true;
-      clearTimeout(timer);
-      window.removeEventListener('pointerdown', ring, true);
-      window.removeEventListener('keydown', ring, true);
-    };
-  }, [active]);
+    const timer = window.setTimeout(show, 3000);
+    return () => clearTimeout(timer);
+  }, [active, show]);
 
   const close = useCallback((after?: () => void) => {
     setClosing(true);
@@ -314,20 +313,32 @@ export function DecemberPixPromo() {
 
   return createPortal(
     <>
-      {!open && (
-        <button type="button" className="dez-tab" data-ring={ringing || undefined} onClick={show} aria-label={copy.tab}>
-          <span className="dez-tab-halo" aria-hidden="true" />
-          <span className="dez-tab-gift" aria-hidden="true">
-            <GiftBox className="dez-tab-svg" />
-            <i className="dez-spark s1" />
-            <i className="dez-spark s2" />
-            <i className="dez-spark s3" />
-          </span>
-          <span className="dez-tab-label" aria-hidden="true">
-            <strong>5%</strong>
-            <span>{copy.tabTag}</span>
-          </span>
-        </button>
+      {seen && !hidden && !open && (
+        <div className="dez-fab">
+          <button type="button" className="dez-tab" onClick={show} aria-label={copy.tab}>
+            <span className="dez-tab-halo" aria-hidden="true" />
+            <span className="dez-tab-gift" aria-hidden="true">
+              <GiftBox className="dez-tab-svg" />
+              <i className="dez-spark s1" />
+              <i className="dez-spark s2" />
+              <i className="dez-spark s3" />
+            </span>
+            <span className="dez-fab-badge" aria-hidden="true">
+              5% {copy.tabTag}
+            </span>
+          </button>
+          <button
+            type="button"
+            className="dez-fab-close"
+            aria-label={copy.hide}
+            onClick={() => {
+              setHidden(true);
+              markHidden();
+            }}
+          >
+            <X size={14} strokeWidth={3} aria-hidden="true" />
+          </button>
+        </div>
       )}
 
       {open && (

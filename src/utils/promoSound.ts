@@ -136,16 +136,6 @@ export async function playGiftOpen() {
   return true;
 }
 
-/** The gift tab arrives: a light three-note bell and a few sparkles, quieter than the pop-up. */
-export async function playTabChime() {
-  if (!(await ready())) return false;
-  const ctx = context!;
-  const t = ctx.currentTime + 0.02;
-  [1174.66, 1567.98, 2349.32].forEach((freq, i) => bell(ctx, t + i * 0.09, freq, 0.2 - i * 0.03, 0.9));
-  sparkles(ctx, t + 0.22, 6, 0.45);
-  return true;
-}
-
 /** A short two-note coin for the main button. */
 export async function playCoin() {
   if (!(await ready())) return false;
