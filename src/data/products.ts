@@ -2061,21 +2061,23 @@ export const products: Product[] = [
     name: 'Adobe Photoshop',
     category: 'Design e Criatividade',
     compatibility: 'Windows e macOS',
-    version: '2026 (Windows e macOS)',
-    description: 'Edição, retoque fotorrealista e criação de imagens raster profissional para Windows e Mac (Versão 2026).',
+    version: '2026 e 2027 (Windows e macOS)',
+    description: 'Edição, retoque fotorrealista e criação de imagens raster profissional para Windows e Mac (Versões 2026 e 2027).',
     longDescription: 'O Adobe Photoshop é o software padrão de ouro mundial para processamento de fotos digitais, fotomontagens complexas com camadas e ilustrações artísticas. Esta versão completa e funcional oferece alto rendimento local para fotógrafos e designers gráficos, disponível para Windows e macOS.',
     price: 97.90,
     originalPrice: 179.90,
     checkoutUrl: 'https://pay.cakto.com.br/33bi9nb',
     internationalCheckoutUrl: 'https://pay.cakto.com.br/vpgiw9h',
-    imageUrl: "/images/products/photoshop_2026-card-77-20261112.webp",
+    imageUrl: "/images/products/photoshop_2027-card-77-20261207.webp",
     licenseOptions: [
       { quantity: 2026, label: 'Windows - 2026', platform: 'Windows', year: '2026', price: 97.90, originalPrice: 179.90, checkoutUrl: 'https://pay.cakto.com.br/33bi9nb', internationalCheckoutUrl: 'https://pay.cakto.com.br/vpgiw9h', downloadSlug: 'adobe-photoshop-2026-windows', imageUrl: "/images/products/photoshop_2026-card-78-20261112.webp", driveUrl: 'https://drive.google.com/drive/folders/1_idfhrAAsyUoRd8US1rISgzE-P9C9wxI?usp=drive_link' },
-      { quantity: 20262, label: 'macOS - 2026', platform: 'macOS', year: '2026', price: 137.90, originalPrice: 229.00, checkoutUrl: 'https://pay.cakto.com.br/vzmbho4', internationalCheckoutUrl: 'https://pay.cakto.com.br/55spj79', downloadSlug: 'adobe-photoshop-2026-macos', imageUrl: "/images/products/photoshop_2026-card-79-20261112.webp", driveUrl: 'https://drive.google.com/drive/folders/144KpBlWwN_ayPPwv3qR0_2HiERenY9xa?usp=drive_link' }
+      { quantity: 20262, label: 'macOS - 2026', platform: 'macOS', year: '2026', price: 137.90, originalPrice: 229.00, checkoutUrl: 'https://pay.cakto.com.br/vzmbho4', internationalCheckoutUrl: 'https://pay.cakto.com.br/55spj79', downloadSlug: 'adobe-photoshop-2026-macos', imageUrl: "/images/products/photoshop_2026-card-79-20261112.webp", driveUrl: 'https://drive.google.com/drive/folders/144KpBlWwN_ayPPwv3qR0_2HiERenY9xa?usp=drive_link' },
+      { quantity: 2027, label: 'Windows - 2027', platform: 'Windows', year: '2027', price: 107.90, originalPrice: 189.90, checkoutUrl: '', downloadSlug: 'adobe-photoshop-2027-windows', imageUrl: "/images/products/photoshop_2027-card-78-20261207.webp", driveUrl: 'https://drive.google.com/drive/folders/1LKOm1pZy7-hutEA16F4C7E4CfGWe1jFc?usp=sharing' },
+      { quantity: 20272, label: 'macOS - 2027', platform: 'macOS', year: '2027', price: 147.90, originalPrice: 239.00, checkoutUrl: '', downloadSlug: 'adobe-photoshop-2027-macos', imageUrl: "/images/products/photoshop_2027-card-79-20261207.webp", driveUrl: 'https://drive.google.com/drive/folders/1HD6iYSgSLv_rCINLgA84OSdHADbUJz3l?usp=sharing' }
     ],
     features: [
       'Versão completa e funcional',
-      'Edição 2026 disponível para Windows e macOS',
+      'Edições 2026 e 2027 disponíveis para Windows e macOS',
       'Acesso vitalício para uso ilimitado',
       'Instalação assistida inclusa',
       'Entrega automática no e-mail após o pagamento',
