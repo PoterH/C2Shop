@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useText } from '../hooks/useText';
 
 /**
  * Route-aware `<Suspense>` fallback using `.t-skel` & `.t-skel-skeleton.is-pulsing`.
@@ -8,6 +9,7 @@ import { useLocation } from 'react-router-dom';
  * without any wrapper or observer that could defer browser image loading.
  */
 export const PageRouteSkeleton: React.FC = () => {
+  const text = useText();
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
   const isProductDetail = pathname.startsWith('/produto/');
   const isCatalog = pathname.startsWith('/catalogo');
@@ -20,7 +22,7 @@ export const PageRouteSkeleton: React.FC = () => {
       role="status"
       aria-live="polite"
       aria-busy="true"
-      aria-label="Carregando conteúdo da página"
+      aria-label={text('Carregando conteúdo da página')}
     >
       <div className="t-nav-loader-bar" data-active="true" aria-hidden="true">
         <div className="t-nav-loader-fill" data-stage="loading" />

@@ -5,8 +5,32 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
-    react(), 
+    react(),
     tailwindcss(),
+    {
+      // Só no `npm run dev`: simula idioma do navegador e país do IP para testar a escolha de idioma/moeda.
+      // Uso: cookies c2_sim_lang=en-US e c2_sim_country=BR (ou cabeçalho x-vercel-ip-country), depois recarregar.
+      name: 'dev-locale-simulator',
+      apply: 'serve',
+      transformIndexHtml() {
+        return [{
+          tag: 'script',
+          injectTo: 'head-prepend',
+          children: `(function(){var m=document.cookie.match(/(?:^|; )c2_sim_lang=([^;]+)/);if(!m)return;var langs=decodeURIComponent(m[1]).split(',');Object.defineProperty(navigator,'languages',{get:function(){return langs}});Object.defineProperty(navigator,'language',{get:function(){return langs[0]}});})();`,
+        }];
+      },
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (!req.url || !req.url.startsWith('/api/geo')) return next();
+          const cookie = /(?:^|; )c2_sim_country=([^;]+)/.exec(req.headers.cookie || '')?.[1];
+          const raw = String(req.headers['x-vercel-ip-country'] || cookie || '').toUpperCase();
+          res.setHeader('Content-Type', 'application/json');
+          res.setHeader('Cache-Control', 'private, no-store, max-age=0');
+          if (raw === 'FAIL') { res.statusCode = 503; res.end('{}'); return; }
+          res.end(JSON.stringify({ country: /^[A-Z]{2}$/.test(raw) ? raw : null }));
+        });
+      },
+    },
     {
       name: 'mock-api',
       configureServer(server) {
