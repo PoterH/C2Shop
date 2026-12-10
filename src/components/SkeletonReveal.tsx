@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useText } from '../hooks/useText';
+import { stripLanguagePrefix } from '../utils/locale';
 
 /**
  * Route-aware `<Suspense>` fallback using `.t-skel` & `.t-skel-skeleton.is-pulsing`.
@@ -10,7 +11,7 @@ import { useText } from '../hooks/useText';
  */
 export const PageRouteSkeleton: React.FC = () => {
   const text = useText();
-  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const pathname = stripLanguagePrefix(typeof window !== 'undefined' ? window.location.pathname : '/');
   const isProductDetail = pathname.startsWith('/produto/');
   const isCatalog = pathname.startsWith('/catalogo');
   const isCheckoutOrCart = pathname.startsWith('/checkout') || pathname.startsWith('/carrinho');

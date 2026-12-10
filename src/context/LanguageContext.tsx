@@ -4,7 +4,7 @@ import { getTrustpilotReviewsLabel } from '../utils/trustpilotMetrics';
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useCurrency, type CurrencyCode } from './CurrencyContext';
 
-import { detectLanguage, type LanguageCode } from '../utils/locale';
+import { detectLanguage, languageFromPath, localizedPath, LANGUAGE_PREFIX, type LanguageCode } from '../utils/locale';
 export type { LanguageCode } from '../utils/locale';
 
 export interface LanguageInfo {
@@ -533,6 +533,8 @@ interface LanguageContextType {
   text: (value: string) => string;
   setLanguage: (lang: LanguageCode) => void;
   languageInfo: LanguageInfo;
+  /** Prefixo da subpágina do idioma atual ('' para pt-BR, '/en', '/es', '/pt-pt'). */
+  basename: string;
   isInternational: boolean;
   t: (key: string, fallback?: string) => string;
 }
@@ -548,7 +550,18 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     document.documentElement.lang = language;
   }, [language]);
 
+  // Voltar/avançar do navegador entre /en/... e /...: o idioma acompanha o endereço (sem gravar escolha).
+  useEffect(() => {
+    const syncWithAddress = () => setLanguageState(languageFromPath(window.location.pathname) ?? 'pt-BR');
+    window.addEventListener('popstate', syncWithAddress);
+    return () => window.removeEventListener('popstate', syncWithAddress);
+  }, []);
+
   const commitLanguage = (lang: LanguageCode) => {
+    // Leva para a mesma página na subpágina do idioma (/produto/x → /en/produto/x).
+    const { pathname, search, hash } = window.location;
+    const target = localizedPath(pathname, lang);
+    if (target !== pathname) window.history.pushState(null, '', target + search + hash);
     setLanguageState(lang);
     try {
       localStorage.setItem('c2tech_language', lang);
@@ -612,6 +625,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         text,
         setLanguage,
         languageInfo: LANGUAGES[language] || LANGUAGES['pt-BR'],
+        basename: LANGUAGE_PREFIX[language],
         isInternational,
         t,
       }}

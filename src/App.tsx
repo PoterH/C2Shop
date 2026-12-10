@@ -23,7 +23,8 @@ const ThankYouPage = lazy(() => import('./pages/ThankYouPage').then(module => ({
 
 import { CartProvider } from './context/CartContext';
 import { CurrencyProvider } from './context/CurrencyContext';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { LanguageSuggestion } from './components/LanguageSuggestion';
 import { CartDrawer } from './components/CartDrawer';
 import { trackPageView } from './utils/pixel';
 import { Analytics } from '@vercel/analytics/react';
@@ -46,12 +47,25 @@ function ScrollToTop() {
 }
 
 function App() {
-return (
+  return (
     <CurrencyProvider>
       <LanguageProvider>
         <CartProvider>
-        <BrowserRouter>
+          <LocalizedRouter />
+        </CartProvider>
+      </LanguageProvider>
+    </CurrencyProvider>
+  );
+}
+
+// Cada idioma tem sua subpágina (/en, /es, /pt-pt). O basename faz todos os links internos
+// ganharem o prefixo sozinhos; trocar de idioma remonta o roteador no endereço novo.
+function LocalizedRouter() {
+  const { basename } = useLanguage();
+  return (
+        <BrowserRouter basename={basename || undefined} key={basename || 'pt-BR'}>
           <ScrollToTop />
+          <LanguageSuggestion />
           <MobileSearchEntry />
           <PageMetadata />
           <div className="flex flex-col min-h-screen bg-white text-slate-800 antialiased selection:bg-action-primary/10 selection:text-action-primary">
@@ -98,9 +112,6 @@ return (
             <Analytics />
           </div>
         </BrowserRouter>
-      </CartProvider>
-      </LanguageProvider>
-    </CurrencyProvider>
   );
 }
 
