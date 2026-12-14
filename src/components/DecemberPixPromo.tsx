@@ -8,12 +8,15 @@ import './DecemberPixPromo.css';
 
 /*
  * December promotion: 5% off any Pix purchase.
- * Every page load starts it again: the pop-up opens by itself 3 seconds in. Once closed, a round gift
- * button waits on the left side to open it again; its X hides it until the page is loaded again.
+ * A round gift button waits on the left side from the start. The pop-up opens by itself only once per
+ * page load, after the visitor has been idle for 15 seconds (no mouse, touch, scroll or key). The gift
+ * button's X hides it, and stops the automatic pop-up, until the page is loaded again.
  * Shown only in December, to visitors paying in reais, and never during payment.
  */
 
 const HIDDEN_ON = ['/checkout', '/pagamento-cartao', '/obrigado'];
+const IDLE_MS = 15000;
+const ACTIVITY = ['pointermove', 'pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart'] as const;
 
 const COPY = {
   pt: {
@@ -180,7 +183,6 @@ export function DecemberPixPromo() {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [opened, setOpened] = useState(false);
-  const [seen, setSeen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const autoOpened = useRef(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -203,19 +205,28 @@ export function DecemberPixPromo() {
   const show = useCallback(() => {
     setClosing(false);
     setOpen(true);
-    setSeen(true);
     reveal();
   }, [reveal]);
 
-  // Opens by itself 3 seconds after the page loads (each reload starts again).
+  // Opens by itself once, after 15 seconds without any activity (each reload starts again).
+  // Not after the visitor has opened it or hidden the gift button.
   useEffect(() => {
-    if (!active || autoOpened.current) return;
-    const timer = window.setTimeout(() => {
-      autoOpened.current = true;
-      show();
-    }, 3000);
-    return () => clearTimeout(timer);
-  }, [active, show]);
+    if (!active || open || hidden || autoOpened.current) return;
+    let timer = 0;
+    const restart = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        autoOpened.current = true;
+        show();
+      }, IDLE_MS);
+    };
+    restart();
+    ACTIVITY.forEach((type) => window.addEventListener(type, restart, { passive: true, capture: true }));
+    return () => {
+      clearTimeout(timer);
+      ACTIVITY.forEach((type) => window.removeEventListener(type, restart, { capture: true }));
+    };
+  }, [active, open, hidden, show]);
 
   const close = useCallback((after?: () => void) => {
     setClosing(true);
@@ -268,9 +279,9 @@ export function DecemberPixPromo() {
 
   return createPortal(
     <>
-      {seen && !hidden && !open && (
+      {!hidden && !open && (
         <div className="dez-fab">
-          <button type="button" className="dez-tab" onClick={show} aria-label={copy.tab}>
+          <button type="button" className="dez-tab" onClick={() => { autoOpened.current = true; show(); }} aria-label={copy.tab}>
             <span className="dez-tab-halo" aria-hidden="true" />
             <span className="dez-tab-gift" aria-hidden="true">
               <GiftBox className="dez-tab-svg" />
