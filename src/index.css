@@ -1116,6 +1116,7 @@ h1 {
 .product-cover .product-gallery-image { display: block; height: 320px; width: auto; max-width: 100%; object-fit: contain; }
 .product-cover-overlay { position: absolute; z-index: 2; pointer-events: none; opacity: 1; transition: opacity 180ms ease; }
 .product-savings { top: -18px; left: -20px; padding: 7px 11px; border-radius: 4px; background: #18b259; color: white; font-size: 12px; font-weight: 750; white-space: nowrap; box-shadow: 0 2px 5px #0f172a12; }
+.product-savings--red { background: #dc2626; }
 .product-lifetime { top: -30px; right: -26px; }
 .lifetime-seal { display: block; width: 84px; height: 84px; overflow: visible; filter: drop-shadow(0 6px 10px rgb(8 26 51 / .28)) drop-shadow(0 1px 1px rgb(8 26 51 / .2)); }
 @media (min-width: 640px) {

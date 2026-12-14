@@ -8,6 +8,8 @@ export interface Product {
   longDescription: string;
   price: number;
   originalPrice: number;
+  /** Shows the savings as a red "Promoção de Natal −R$ X" tag instead of the green "Economize −R$ X" one. */
+  highlightDiscount?: boolean;
   checkoutUrl: string;
   version: string;
   requirements: {
@@ -1769,16 +1771,17 @@ export const products: Product[] = [
   },
   {
     id: 'promob_professional_2025',
-    keywords: ['promob', 'promob plus', 'marcenaria', 'moveis', 'planejados', 'cut pro', 'real scene', 'interiores', '2026', 'professional', 'v5.60.44.0'],
+    keywords: ['promob', 'promob plus', 'marcenaria', 'moveis', 'planejados', 'cut pro', 'real scene', 'real scene ia', 'interiores', '2026', 'professional', 'v5.60.44.0'],
     slug: 'promob-plus-professional-2026',
     name: 'Promob Plus 2026 Professional',
     category: 'Marcenaria e Móveis Planejados',
     compatibility: 'Windows',
     version: '2026 Professional',
-    description: 'Modulação avançada para móveis planejados com Real Scene 2.0, Cut Pro 2026 integrado e catálogo 3D que se atualiza toda semana.',
-    longDescription: 'O Promob Plus 2026 Professional (v5.60.44.0) é a solução profissional para marcenarias, projetistas de móveis planejados e designers de interiores. Traz Real Scene 2.0, Cut Pro 2026 integrado, Revest e catálogo 3D dinâmico que se atualiza semanalmente com novas bibliotecas de acabamentos, ferragens e modulações, com detalhamento técnico completo e ativação vitalícia.',
-    price: 349.90,
-    originalPrice: 489.00,
+    description: 'Modulação avançada para móveis planejados com Real Scene IA (beta), Cut Pro 2026 integrado e catálogo 3D que se atualiza toda semana.',
+    longDescription: 'O Promob Plus 2026 Professional (v5.60.44.0) é a solução profissional para marcenarias, projetistas de móveis planejados e designers de interiores. Traz o Real Scene IA (beta), novo renderizador com inteligência artificial que vem no lugar do Real Scene 2.0, Cut Pro 2026 integrado, Revest e catálogo 3D dinâmico que se atualiza semanalmente com novas bibliotecas de acabamentos, ferragens e modulações, com detalhamento técnico completo e ativação vitalícia.',
+    price: 269.90,
+    originalPrice: 349.90,
+    highlightDiscount: true,
     checkoutUrl: 'https://pay.cakto.com.br/aaddsnu',
     imageUrl: "/images/products/promob-plus-professional-2026-v2.webp",
     ean13: '8388917966100',
@@ -1789,8 +1792,8 @@ export const products: Product[] = [
         label: 'Windows - 2026 Professional (v5.60.44.0)',
         platform: 'Windows',
         year: '2026 Professional',
-        price: 349.90,
-        originalPrice: 489.00,
+        price: 269.90,
+        originalPrice: 349.90,
         checkoutUrl: 'https://pay.cakto.com.br/aaddsnu',
         internationalCheckoutUrl: 'https://pay.cakto.com.br/3bc5zyh',
         downloadSlug: 'promob-plus-professional-2026',
@@ -1801,7 +1804,7 @@ export const products: Product[] = [
     notes: 'Nota: A ativação é válida para uso vitalício local.',
     features: [
       'Edição 2026 Professional (v5.60.44.0)',
-      'Motor de renderização fotorrealista Real Scene 2.0 integrado',
+      'Renderizador Real Scene IA (beta) integrado, no lugar do Real Scene 2.0',
       'Catálogo 3D dinâmico que se atualiza semanalmente com novas bibliotecas e itens',
       'Módulo Cut Pro 2026 integrado para otimização e plano de corte de chapas',
       'Biblioteca de modulação 3D completa para marcenaria e design de interiores',

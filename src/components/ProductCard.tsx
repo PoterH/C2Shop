@@ -92,8 +92,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         <div className="px-3.5 sm:px-5 pt-3 pb-4 flex-1 flex flex-col gap-2">
           {product.originalPrice > product.price && !product.recurrencePrice && (
-            <span className="self-start rounded bg-feedback-success-strong px-2 py-1 text-xs font-semibold text-white">
-              {localize(language === 'en' ? 'Save ' : language === 'es' ? 'Ahorra ' : 'Economize ')}{formatPrice(product.originalPrice - product.price)}
+            <span className={`self-start rounded px-2 py-1 text-xs font-semibold text-white ${product.highlightDiscount ? 'bg-red-600' : 'bg-feedback-success-strong'}`}>
+              {localize(product.highlightDiscount ? (language === 'en' ? 'Christmas Sale' : language === 'es' ? 'Promoción de Navidad' : 'Promoção de Natal') : language === 'en' ? 'Save' : language === 'es' ? 'Ahorra' : 'Economize')} −{formatPrice(product.originalPrice - product.price)}
             </span>
           )}
           <h3 className="font-display font-semibold text-base sm:text-lg leading-snug text-slate-900 group-hover:text-action-primary transition-colors">

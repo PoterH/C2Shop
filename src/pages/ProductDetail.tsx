@@ -594,7 +594,7 @@ const ProductDetailContent: React.FC = () => {
                         fetchPriority="high"
                         decoding="async"
                       />
-                      {savingsAmount > 0 && <div className="product-cover-overlay product-savings">{localize(t('save'))} {localize(formattedSavings)}</div>}
+                      {savingsAmount > 0 && <div className={`product-cover-overlay product-savings${product.highlightDiscount ? ' product-savings--red' : ''}`}>{localize(product.highlightDiscount ? (language === 'en' ? 'Christmas Sale' : language === 'es' ? 'Promoción de Navidad' : 'Promoção de Natal') : t('save'))} −{localize(formattedSavings)}</div>}
                       <div className="product-cover-overlay product-lifetime"><LifetimeSeal subscription={!!product.isSubscription} /></div>
                     </div>
                   ) : (
@@ -1416,8 +1416,8 @@ const ProductDetailContent: React.FC = () => {
                       </Link>
 
                       {relSavings > 0 && (
-                        <span className="inline-block bg-[#18b259] text-white text-xs font-extrabold px-2 py-0.5 rounded mb-2">
-                          {localize(t('save'))} {localize(formatPrice(relSavings))}
+                        <span className={`inline-block text-white text-xs font-extrabold px-2 py-0.5 rounded mb-2 ${rel.highlightDiscount ? 'bg-red-600' : 'bg-[#18b259]'}`}>
+                          {localize(rel.highlightDiscount ? (language === 'en' ? 'Christmas Sale' : language === 'es' ? 'Promoción de Navidad' : 'Promoção de Natal') : t('save'))} −{localize(formatPrice(relSavings))}
                         </span>
                       )}
 

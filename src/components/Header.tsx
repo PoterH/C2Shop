@@ -1084,8 +1084,8 @@ const HeaderContent: React.FC = () => {
                         </div>
 
                         {savings > 0 && (
-                          <span className="inline-block bg-[#d1f4e0] text-[#0f763c] text-[11px] font-extrabold px-2.5 py-1 rounded-md mb-1.5">
-                            {localize(t('save'))} -{localize(formatPrice(savings))}
+                          <span className={`inline-block text-[11px] font-extrabold px-2.5 py-1 rounded-md mb-1.5 ${prod.highlightDiscount ? 'bg-red-600 text-white' : 'bg-[#d1f4e0] text-[#0f763c]'}`}>
+                            {localize(prod.highlightDiscount ? (language === 'en' ? 'Christmas Sale' : language === 'es' ? 'Promoción de Navidad' : 'Promoção de Natal') : t('save'))} −{localize(formatPrice(savings))}
                           </span>
                         )}
 
