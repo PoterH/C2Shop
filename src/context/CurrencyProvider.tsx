@@ -1,35 +1,6 @@
 import { detectLanguage } from '../utils/locale';
-import React, { createContext, useContext, useState, useEffect } from 'react';
-
-export type CurrencyCode = 'BRL' | 'USD';
-
-export interface CurrencyInfo {
-  code: CurrencyCode;
-  symbol: string;
-  name: string;
-  country: string;
-  locale: string;
-  decimals: number;
-}
-
-export const CURRENCIES: Record<CurrencyCode, CurrencyInfo> = {
-  BRL: {
-    code: 'BRL',
-    symbol: 'R$',
-    name: 'Real Brasileiro',
-    country: 'Brasil (R$)',
-    locale: 'pt-BR',
-    decimals: 2,
-  },
-  USD: {
-    code: 'USD',
-    symbol: '$',
-    name: 'Dólar Americano',
-    country: 'Global / US ($)',
-    locale: 'en-US',
-    decimals: 2,
-  },
-};
+import React, { useState, useEffect } from 'react';
+import { CURRENCIES, CurrencyContext, type CurrencyCode } from './CurrencyContext';
 
 // Fallback exchange rate (1 BRL = ~0.18 USD)
 const DEFAULT_RATES_FROM_BRL: Record<CurrencyCode, number> = {
@@ -37,23 +8,14 @@ const DEFAULT_RATES_FROM_BRL: Record<CurrencyCode, number> = {
   USD: 0.18,
 };
 
-interface CurrencyContextType {
-  currency: CurrencyCode;
-  setCurrency: (code: CurrencyCode) => void;
-  currencyInfo: CurrencyInfo;
-  rates: Record<CurrencyCode, number>;
-  convertFromBRL: (amountBRL: number) => number;
-  formatPrice: (amountBRL: number) => string;
-}
-
-const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
-
 export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => {
     try {
       const saved = localStorage.getItem('c2tech_currency') as CurrencyCode | null;
       if (saved && CURRENCIES[saved]) return saved;
-    } catch {}
+    } catch {
+      // Storage unavailable (private mode or blocked): keep the default.
+    }
     return detectLanguage() === 'pt-BR' ? 'BRL' : 'USD';
   });
 
@@ -86,7 +48,9 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setCurrencyState(code);
     try {
       localStorage.setItem('c2tech_currency', code);
-    } catch {}
+    } catch {
+      // Storage unavailable (private mode or blocked): keep the default.
+    }
   };
 
   const convertFromBRL = (amountBRL: number): number => {
@@ -126,12 +90,4 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       {children}
     </CurrencyContext.Provider>
   );
-};
-
-export const useCurrency = (): CurrencyContextType => {
-  const ctx = useContext(CurrencyContext);
-  if (!ctx) {
-    throw new Error('useCurrency must be used within a CurrencyProvider');
-  }
-  return ctx;
 };

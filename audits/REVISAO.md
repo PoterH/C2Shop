@@ -12,7 +12,7 @@ O site tinha ajustes necessários para telas estreitas e intermediárias. Foram 
 - Larguras: 320, 375, 768, 1024 e 1440 pixels; 45 combinações sem largura do documento superior à viewport após os ajustes. Carrosséis mantêm sua rolagem interna.
 - Verificação adicional em 320 pixels para português brasileiro, português de Portugal, inglês e espanhol; detecção inicial, moeda padrão, preferência salva e abertura do menu passaram. Capturas disponíveis nesta pasta.
 - Build de produção passou. Bundle JavaScript principal de aproximadamente 845 kB (226 kB gzip): há oportunidade de dividir as páginas por carregamento sob demanda.
-- ESLint: 88 erros e 1 aviso em código preexistente, incluindo tipos `any`, efeitos e dependências de hooks. O build não elimina essas pendências.
+- ESLint: as pendências anteriores (tipos `any`, efeitos e dependências de hooks) foram corrigidas; `npm run lint` passa sem erros nem avisos.
 - Recursos externos foram bloqueados na medição do layout para tornar o teste independente dos serviços de terceiros. Não foram realizadas compras, submissões de formulário nem validação do ambiente publicado.
 
 ## Idiomas
@@ -35,4 +35,4 @@ Banners, notas, depoimentos, logos e links Trustpilot foram preservados.
 
 ## Avaliação de viabilidade
 
-A navegação e a estrutura responsiva estão utilizáveis nas combinações testadas. Ainda não é adequado afirmar que toda a operação está validada: faltam tradução completa, redução do pacote inicial, tratamento das pendências de lint e um teste de ponta a ponta de pagamento/entrega em ambiente de testes. A ausência de overflow nas páginas medidas não substitui testes em aparelhos reais, zoom, teclado virtual e todas as variantes dos produtos.
+A navegação e a estrutura responsiva estão utilizáveis nas combinações testadas. Ainda não é adequado afirmar que toda a operação está validada: faltam tradução completa, redução do pacote inicial e um teste de ponta a ponta de pagamento/entrega em ambiente de testes. A ausência de overflow nas páginas medidas não substitui testes em aparelhos reais, zoom, teclado virtual e todas as variantes dos produtos.

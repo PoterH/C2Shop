@@ -1,5 +1,6 @@
-import { confirmCardOrder } from './_infinitepay.js';
-export default async function handler(req: any,res: any) {
+import type { ApiRequest, ApiResponse } from './_http.js';
+import { confirmCardOrder, type CardConfirmation } from './_infinitepay.js';
+export default async function handler(req: ApiRequest<CardConfirmation>, res: ApiResponse) {
   res.setHeader('Cache-Control','no-store');
   if(req.method!=='POST')return res.status(405).json({success:false});
   try {const result=await confirmCardOrder(req.body);return res.status(!result.delivered ? 503 : 200).json(result);}

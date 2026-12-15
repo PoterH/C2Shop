@@ -87,7 +87,7 @@ export default defineConfig({
                       const { sendConfirmationEmail } = await server.ssrLoadModule('./api/_email.ts');
                       const { products } = await server.ssrLoadModule('./src/data/products.ts');
 
-                      const product = products.find((p: any) => p.slug === parsed.productSlug);
+                      const product = products.find((p: { slug: string }) => p.slug === parsed.productSlug);
                       if (product && parsed.buyer) {
                         await sendConfirmationEmail({
                           buyerName: parsed.buyer.name,
@@ -111,7 +111,7 @@ export default defineConfig({
                     mock: true
                   }));
                 }
-              } catch (e) {
+              } catch {
                 res.statusCode = 400;
                 res.end(JSON.stringify({ error: 'Invalid JSON body' }));
               }
@@ -133,7 +133,7 @@ export default defineConfig({
                 const { sendConfirmationEmail } = await server.ssrLoadModule('./api/_email.ts');
                 const { products } = await server.ssrLoadModule('./src/data/products.ts');
 
-                const product = products.find((p: any) => p.slug === productSlug);
+                const product = products.find((p: { slug: string }) => p.slug === productSlug);
                 res.setHeader('Content-Type', 'application/json');
 
                 if (!product) {
@@ -159,9 +159,9 @@ export default defineConfig({
                 } else {
                   res.end(JSON.stringify({ success: true, message: 'E-mail enviado com sucesso via local mock API!' }));
                 }
-              } catch (e: any) {
+              } catch (e) {
                 res.statusCode = 500;
-                res.end(JSON.stringify({ error: e.message || 'Erro interno ao processar e-mail local' }));
+                res.end(JSON.stringify({ error: (e instanceof Error && e.message) || 'Erro interno ao processar e-mail local' }));
               }
             });
             return;

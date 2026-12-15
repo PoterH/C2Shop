@@ -1,45 +1,10 @@
 import { loadTextDictionary, type TextDictionary } from '../utils/localeMessages';
 import { localizeText } from '../utils/localizeText';
 import { getTrustpilotReviewsLabel } from '../utils/trustpilotMetrics';
-import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
-import { useCurrency, type CurrencyCode } from './CurrencyContext';
-
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { useCurrency } from './CurrencyContext';
 import { detectLanguage, languageFromPath, localizedPath, LANGUAGE_PREFIX, type LanguageCode } from '../utils/locale';
-export type { LanguageCode } from '../utils/locale';
-
-export interface LanguageInfo {
-  code: LanguageCode;
-  name: string;
-  region: string;
-  defaultCurrency: CurrencyCode;
-}
-
-export const LANGUAGES: Record<LanguageCode, LanguageInfo> = {
-  'pt-BR': {
-    code: 'pt-BR',
-    name: 'Português (Brasil)',
-    region: 'Brasil • R$',
-    defaultCurrency: 'BRL',
-  },
-  'en': {
-    code: 'en',
-    name: 'English',
-    region: 'United States • Global ($)',
-    defaultCurrency: 'USD',
-  },
-  'es': {
-    code: 'es',
-    name: 'Español',
-    region: 'Hispanoamérica • España ($)',
-    defaultCurrency: 'USD',
-  },
-  'pt-PT': {
-    code: 'pt-PT',
-    name: 'Português (Portugal)',
-    region: 'Portugal • Europa ($)',
-    defaultCurrency: 'USD',
-  },
-};
+import { LANGUAGES, LanguageContext } from './LanguageContext';
 
 const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
   'pt-BR': {
@@ -528,19 +493,6 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
   },
 };
 
-interface LanguageContextType {
-  language: LanguageCode;
-  text: (value: string) => string;
-  setLanguage: (lang: LanguageCode) => void;
-  languageInfo: LanguageInfo;
-  /** Prefixo da subpágina do idioma atual ('' para pt-BR, '/en', '/es', '/pt-pt'). */
-  basename: string;
-  isInternational: boolean;
-  t: (key: string, fallback?: string) => string;
-}
-
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
-
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { setCurrency } = useCurrency();
 
@@ -633,12 +585,4 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       {children}
     </LanguageContext.Provider>
   );
-};
-
-export const useLanguage = (): LanguageContextType => {
-  const ctx = useContext(LanguageContext);
-  if (!ctx) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
-  return ctx;
 };

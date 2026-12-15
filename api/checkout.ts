@@ -1,11 +1,34 @@
 import { createCardOrder } from './_infinitepay.js';
-import { currentProductSlug, products } from './_products.js';
+import { currentProductSlug, products, type Product } from './_products.js';
+import { errorDetails, type ApiRequest, type ApiResponse } from './_http.js';
 import { MAX_ORDER_BUMPS, orderBumpPrice } from '../src/data/orderBumps.js';
 import { getEfiInstance, getEfiChargesInstance, isMockMode } from './_efi.js';
 import { sendConfirmationEmail } from './_email.js';
-import { MercadoPagoConfig, Payment, PreApproval, Order } from 'mercadopago';
+import { MercadoPagoConfig, PreApproval, Order } from 'mercadopago';
 
-export default async function handler(req: any, res: any) {
+interface CheckoutItemInput {
+  slug: string;
+  licenseQuantity?: number;
+  deviceCount?: number;
+  orderBump?: boolean;
+}
+
+interface CheckoutBody {
+  productSlug?: string;
+  products?: CheckoutItemInput[];
+  coupon?: string;
+  buyer?: { name?: string; email?: string; cpf?: string; phone?: string };
+  paymentMethod?: string;
+  card?: { token?: string; brand?: string };
+  installments?: number | string;
+  billingAddress?: { zipCode?: string; street?: string; number?: string; complement?: string; neighborhood?: string; city?: string; state?: string };
+  subOption?: string;
+  paymentToken?: string;
+  paymentMethodId?: string;
+  deviceId?: string;
+}
+
+export default async function handler(req: ApiRequest<CheckoutBody>, res: ApiResponse) {
   // CORS configuration for local development
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -40,7 +63,7 @@ export default async function handler(req: any, res: any) {
   }
 
   // Backwards compatibility for single productSlug and array of products
-  let checkoutItems: Array<{ slug: string; licenseQuantity?: number; [key: string]: any }> = [];
+  let checkoutItems: CheckoutItemInput[] = [];
   if (items && Array.isArray(items)) {
     checkoutItems = items;
   } else if (productSlug) {
@@ -58,9 +81,9 @@ export default async function handler(req: any, res: any) {
     : { ...item, slug: currentProductSlug(item.slug, item.licenseQuantity) });
 
   // Find all products in local DB
-  const matchedProducts: any[] = [];
+  const matchedProducts: Product[] = [];
   for (const item of checkoutItems) {
-    const matched = products.find((p: any) => p.slug === item.slug);
+    const matched = products.find(p => p.slug === item.slug);
     if (!matched) {
       return res.status(404).json({ error: `Produto não encontrado: ${item.slug}` });
     }
@@ -91,12 +114,12 @@ export default async function handler(req: any, res: any) {
   const bumpAllowed = bumpCount > 0 && bumpCount <= MAX_ORDER_BUMPS && bumpCount < checkoutItems.length;
 
   const itemsWithPrices = checkoutItems.map((item, index) => {
-    const prod = products.find((p: any) => p.slug === item.slug);
+    const prod = products.find(p => p.slug === item.slug);
     if (!prod) return { item, prod: null, price: 0 };
 
     let itemPrice = prod.price;
     if (item.licenseQuantity && prod.licenseOptions && prod.licenseOptions.length > 0) {
-      const matchOpt = prod.licenseOptions.find((opt: any) => opt.quantity === item.licenseQuantity);
+      const matchOpt = prod.licenseOptions.find(opt => opt.quantity === item.licenseQuantity);
       if (matchOpt) {
         itemPrice = matchOpt.price;
       }
@@ -242,7 +265,7 @@ export default async function handler(req: any, res: any) {
             ? { cnpj: cleanDoc, nome: buyer.name }
             : undefined;
 
-        const chargeBody: Record<string, any> = {
+        const chargeBody = {
           calendario: {
             expiracao: 600
           },
@@ -273,11 +296,11 @@ export default async function handler(req: any, res: any) {
           total: Number(pixPriceStr),
         });
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error('Erro no processamento do checkout Pix:', error);
       return res.status(500).json({
         error: 'Erro ao processar o pagamento Pix',
-        details: error.message || error
+        details: errorDetails(error)
       });
     }
   }
@@ -458,9 +481,9 @@ export default async function handler(req: any, res: any) {
           orderId: String(processRes.id)
         });
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error('Erro no processamento do checkout Mercado Pago (Orders API):', error);
-      const errMsg = error.message || error;
+      const errMsg = errorDetails(error);
       return res.status(500).json({
         error: 'Erro ao processar o pagamento do cartão de crédito no Mercado Pago via Orders API',
         details: errMsg
@@ -478,15 +501,16 @@ export default async function handler(req: any, res: any) {
       const expireAt = new Date(Date.now()+3*86400000).toISOString().slice(0,10);
       const customer = { ...(doc.length===11 ? {name:buyer.name,cpf:doc} : {juridical_person:{corporate_name:buyer.name,cnpj:doc}}), email:buyer.email, ...(buyer.phone ? {phone_number:buyer.phone.replace(/\D/g,'')} : {}), address:{street:addr.street,number:addr.number,neighborhood:addr.neighborhood,zipcode:addr.zipCode.replace(/\D/g,''),city:addr.city,state:addr.state,...(addr.complement ? {complement:addr.complement}: {})} };
       const response = await efi.createOneStepCharge({}, {
-        items: itemsWithPrices.map(({prod,item,price}, index)=>({name: matchedProducts[index].name.slice(0,150)+' [c2:'+matchedProducts[index].slug+']',value:Math.round(price*100),amount:item.deviceCount || 1})),
+        items: itemsWithPrices.map(({item,price}, index)=>({name: matchedProducts[index].name.slice(0,150)+' [c2:'+matchedProducts[index].slug+']',value:Math.round(price*100),amount:item.deviceCount || 1})),
         metadata:{notification_url:'https://c2tech.shop/api/efi-boleto-webhook'},
         payment:{banking_billet:{expire_at:expireAt,customer,...(discountAmount>0 ? {discount:{type:'currency',value:Math.round(discountAmount*100)}} : {}),message:'C2Tech - Entrega digital após confirmação do pagamento.'}}
       });
       const data=response.data;
       if(!data?.charge_id || !data?.barcode || !(data?.link || data?.billet_link))throw new Error('Resposta incompleta da Efí');
       return res.status(200).json({success:true,paymentMethod:'boleto',chargeId:data.charge_id,barcode:data.barcode,ticketUrl:data.link || data.billet_link,expireAt,total:Math.round(finalTotal*100)/100});
-    }catch(error:any){
-      console.error('Falha ao emitir boleto Efí:',error?.error || error?.code || 'provider_error');
+    }catch(error){
+      const providerError = error as {error?: unknown; code?: unknown} | null;
+      console.error('Falha ao emitir boleto Efí:',providerError?.error || providerError?.code || 'provider_error');
       return res.status(502).json({error:'Não foi possível emitir o boleto pela Efí. Tente novamente ou escolha Pix/cartão.'});
     }
   }

@@ -1,6 +1,6 @@
 declare global {
   interface Window {
-    fbq?: (...args: any[]) => void;
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -14,7 +14,7 @@ export const trackPageView = () => {
 
 export const trackEvent = (
   eventName: string,
-  data?: Record<string, any>,
+  data?: Record<string, unknown>,
   eventId?: string
 ) => {
   if (typeof window !== 'undefined' && window.fbq) {

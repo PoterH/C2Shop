@@ -27,12 +27,14 @@ export function MobileNavigation() {
   const closeRef=useRef<HTMLButtonElement>(null);const menuRef=useRef<HTMLDivElement>(null);const triggerRef=useRef<HTMLButtonElement>(null);
   const count=cartItems.reduce((n,item)=>n+itemCount(item),0);
   const whatsapp='https://wa.me/5581997349300';
-  useEffect(()=>{setOpen(false);},[location.pathname,location.search]);
+  // Close the menu when the route changes (state adjusted during render, not in an effect).
+  const route=location.pathname+location.search;const [menuRoute,setMenuRoute]=useState(route);
+  if(menuRoute!==route){setMenuRoute(route);setOpen(false);}
   useEffect(()=>{
-    if(!open)return;const overflow=document.body.style.overflow;document.body.style.overflow='hidden';closeRef.current?.focus();
+    if(!open)return;const trigger=triggerRef.current;const overflow=document.body.style.overflow;document.body.style.overflow='hidden';closeRef.current?.focus();
     const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false);if(e.key==='Tab'){const els=menuRef.current?.querySelectorAll<HTMLElement>('a[href],button,input,select');if(!els?.length)return;const first=els[0],last=els[els.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}};
     const resize=()=>{if(innerWidth>=1280)setOpen(false);};window.addEventListener('keydown',key);window.addEventListener('resize',resize);
-    return()=>{document.body.style.overflow=overflow;window.removeEventListener('keydown',key);window.removeEventListener('resize',resize);triggerRef.current?.focus();};
+    return()=>{document.body.style.overflow=overflow;window.removeEventListener('keydown',key);window.removeEventListener('resize',resize);trigger?.focus();};
   },[open]);
   const openSearch=()=>navigate('/buscar',{state:{from:location.pathname+location.search,query:''}});
   const cart=()=>{setOpen(false);if(location.pathname==='/checkout'||location.pathname==='/carrinho')navigate('/carrinho');else setIsCartOpen(true);};
