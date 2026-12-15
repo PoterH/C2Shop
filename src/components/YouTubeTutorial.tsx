@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Play } from 'lucide-react';
+import { useText } from '../hooks/useText';
 
 interface YouTubeTutorialProps {
   videoId: string;
@@ -11,6 +12,7 @@ interface YouTubeTutorialProps {
 // The YouTube player (~1 MB of scripts) loads on demand, from the privacy-enhanced domain.
 export function YouTubeTutorial({ videoId, title, className = '' }: YouTubeTutorialProps) {
   const [playing, setPlaying] = useState(false);
+  const text = useText();
 
   useEffect(() => setPlaying(false), [videoId]);
 
@@ -29,7 +31,7 @@ export function YouTubeTutorial({ videoId, title, className = '' }: YouTubeTutor
           type="button"
           onClick={() => setPlaying(true)}
           className="group absolute inset-0 w-full h-full cursor-pointer"
-          aria-label={`Assistir: ${title}`}
+          aria-label={`${text('Assistir:')} ${title}`}
         >
           <img
             src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
