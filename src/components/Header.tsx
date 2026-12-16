@@ -21,7 +21,7 @@ import {
   Ruler,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { useCurrency, CURRENCIES, type CurrencyCode } from '../context/CurrencyContext';
+import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import { products } from '../data/products';
 import { galleryImageSource } from '../data/galleryImages';
@@ -378,13 +378,12 @@ const HeaderContent: React.FC = () => {
   const [tabsIndicatorReady, setTabsIndicatorReady] = useState(false);
 
   // Top bar dropdowns
-  const [isCurrencyOpen, setIsCurrencyOpen] = useState(false);
   const [isFlagOpen, setIsFlagOpen] = useState(false);
 
   const location = useLocation();
   const navigate = useNavigate();
   const { cartItems, cartAddVersion, setIsCartOpen } = useCart();
-  const { currency, setCurrency, currencyInfo, formatPrice } = useCurrency();
+  const { formatPrice } = useCurrency();
   const { language, setLanguage, t } = useLanguage();
 
   const whatsappNumber = '5581997349300';
@@ -547,61 +546,8 @@ const HeaderContent: React.FC = () => {
             </Link>
           </div>
 
-          {/* Right: Currency Converter + Flag / Region Switcher */}
+          {/* Right: Flag / Region Switcher */}
           <div className="flex items-center gap-3.5 whitespace-nowrap shrink-0">
-            {/* Currency Switcher */}
-            <div
-              className="relative"
-              onPointerEnter={(event) => { if (event.pointerType === 'mouse') setIsCurrencyOpen(true); }}
-              onPointerLeave={(event) => { if (event.pointerType === 'mouse') setIsCurrencyOpen(false); }}
-            >
-              <button
-                type="button"
-                onClick={() => setIsCurrencyOpen((v) => !v)}
-                className="flex items-center gap-1 text-slate-200 hover:text-white font-bold py-1 cursor-pointer whitespace-nowrap"
-                title={t('currency_switch_title')}
-              >
-                <span>{localize(currencyInfo.symbol)}</span>
-                <ChevronDown className="w-3 h-3 text-slate-400 shrink-0" />
-              </button>
-
-              <div
-                className={`absolute right-0 top-full pt-1 w-56 z-50 transition-all duration-200 origin-top-right ${
-                  isCurrencyOpen
-                    ? 'visible opacity-100 translate-y-0 pointer-events-auto'
-                    : 'invisible opacity-0 -translate-y-1 pointer-events-none'
-                }`}
-              >
-                <div className="bg-white text-slate-800 rounded-xl shadow-xl border border-slate-200 py-1.5 overflow-hidden">
-                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100">
-                    {localize(t('real_time_conversion'))}
-                  </div>
-                  {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => {
-                    const info = CURRENCIES[code];
-                    const isSelected = currency === code;
-                    return (
-                      <button
-                        key={code}
-                        type="button"
-                        onClick={() => {
-                          setCurrency(code);
-                          setIsCurrencyOpen(false);
-                        }}
-                        className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between hover:bg-slate-50 transition-colors cursor-pointer ${
-                          isSelected ? 'bg-blue-50/70 font-bold text-[#0b5ed7]' : 'text-slate-700'
-                        }`}
-                      >
-                        <span>
-                          {localize(info.country)} ({localize(info.code)})
-                        </span>
-                        <span className="font-extrabold text-slate-900">{localize(info.symbol)}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
             {/* Flag / Region Switcher */}
             <div
               className="relative"
@@ -683,7 +629,7 @@ const HeaderContent: React.FC = () => {
                           English
                         </p>
                         <p className="text-[10px] text-slate-500 mt-0.5">
-                          United States • Global ($ USD)
+                          United States • Global
                         </p>
                       </div>
                     </div>
@@ -716,7 +662,7 @@ const HeaderContent: React.FC = () => {
                           Español
                         </p>
                         <p className="text-[10px] text-slate-500 mt-0.5">
-                          Hispanoamérica • España ($ USD)
+                          Hispanoamérica • España
                         </p>
                       </div>
                     </div>
@@ -749,7 +695,7 @@ const HeaderContent: React.FC = () => {
                           Português (Portugal)
                         </p>
                         <p className="text-[10px] text-slate-500 mt-0.5">
-                          Portugal • Europa ($ USD)
+                          Portugal • Europa
                         </p>
                       </div>
                     </div>

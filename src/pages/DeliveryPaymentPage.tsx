@@ -88,16 +88,16 @@ const paymentOptions = [
     icon: InternationalMethodIcon,
     title: 'Pagamento Internacional',
     tagColor: 'text-sky-700',
-    description: 'Está fora do Brasil? Selecione a opção de pagamento internacional no checkout para pagar em moeda estrangeira com conversão automática.',
-    detail: 'Aceita cartões internacionais com confirmação imediata e envio automático dos arquivos para o seu e-mail.',
-    tag: 'Moeda internacional',
+    description: 'Está fora do Brasil? Selecione a opção de pagamento internacional no checkout e finalize pelo WhatsApp com o pedido já descrito.',
+    detail: 'Nosso atendimento envia o pagamento e, após a confirmação, os arquivos chegam no seu e-mail.',
+    tag: 'Atendimento pelo WhatsApp',
   },
 ];
 const questions = [
   ['Paguei, mas ainda não recebi o e-mail. O que fazer?', 'Confira primeiro se o pagamento já foi confirmado. Depois, verifique as pastas Spam, Lixo eletrônico e Promoções. Se a mensagem não estiver lá, fale com a equipe e informe o número do pedido e o e-mail usado na compra.'],
   ['A entrega é igual para todos os produtos?', 'A entrega é digital, mas o conteúdo depende do produto. Softwares com instalação local incluem o acesso aos arquivos e às instruções disponíveis para a versão escolhida. Assinaturas e contas privadas têm instruções de acesso próprias e validade conforme o plano contratado.'],
   ['Posso comprar mais de um software no cartão?', 'Sim. Para reunir vários softwares em um pagamento no cartão, continue pelo WhatsApp indicado no checkout. Nosso atendimento prepara a compra e aplica 10% de desconto ao levar 2 softwares diferentes ou mais.'],
-  ['Estou fora do Brasil. Como faço o pagamento?', 'No checkout, selecione a opção “Pagamento Internacional” para finalizar sua compra do exterior com cartão internacional. Para vários itens, fale com o atendimento pelo WhatsApp.'],
+  ['Estou fora do Brasil. Como faço o pagamento?', 'No checkout, selecione a opção “Pagamento Internacional” e finalize pelo WhatsApp. A mensagem já vai com os softwares escolhidos e nosso atendimento envia o pagamento.'],
   ['Como funcionam o suporte e o reembolso?', 'O suporte técnico para instalação e configuração é oferecido durante 30 dias, conforme as condições do produto. Para consultar as regras de cancelamento, substituição e reembolso, acesse nossos Termos de Uso.'],
 ];
 
