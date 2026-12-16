@@ -2,16 +2,42 @@ import { translateTechnicalText } from './technicalTranslations';
 import type { TextDictionary } from './localeMessages';
 import type { LanguageCode } from './locale';
 
-const europeanPortuguese = (value: string) => value
-  .replace(/usuário/gi, 'utilizador').replace(/Usuário/g, 'Utilizador')
-  .replace(/celular/g, 'telemóvel').replace(/Celular/g, 'Telemóvel')
-  .replace(/arquivo/g, 'ficheiro').replace(/Arquivo/g, 'Ficheiro')
-  .replace(/tela/g, 'ecrã').replace(/Tela/g, 'Ecrã')
-  .replace(/equipe/g, 'equipa').replace(/Equipe/g, 'Equipa')
-  .replace(/compartilhe/gi, 'partilhe').replace(/Compartilhar/g, 'Partilhar')
-  .replace(/senha/g, 'palavra-passe').replace(/Senha/g, 'Palavra-passe')
-  .replace(/cadastro/g, 'registo').replace(/Cadastro/g, 'Registo')
-  .replace(/suporte técnico/gi, 'apoio técnico');
+// Brazilian → European Portuguese vocabulary. Whole words only, so "cautela" or "estela" stay intact.
+// Each pair is written in lower case; a capitalised source word gets a capitalised replacement.
+const PT_PT_TERMS: Array<[string, string]> = [
+  ['usuários', 'utilizadores'], ['usuário', 'utilizador'], ['usuárias', 'utilizadoras'], ['usuária', 'utilizadora'],
+  ['celulares', 'telemóveis'], ['celular', 'telemóvel'],
+  ['arquivos', 'ficheiros'], ['arquivo', 'ficheiro'],
+  ['telas', 'ecrãs'], ['tela', 'ecrã'],
+  ['equipes', 'equipas'], ['equipe', 'equipa'],
+  ['compartilhar', 'partilhar'], ['compartilhe', 'partilhe'], ['compartilhamento', 'partilha'],
+  ['senhas', 'palavras-passe'], ['senha', 'palavra-passe'],
+  ['cadastros', 'registos'], ['cadastro', 'registo'],
+  ['registrar', 'registar'], ['registrada', 'registada'], ['registrado', 'registado'], ['registradas', 'registadas'], ['registrados', 'registados'],
+  ['suporte técnico', 'apoio técnico'], ['suporte remoto', 'apoio remoto'],
+  ['contato', 'contacto'], ['contatos', 'contactos'], ['conosco', 'connosco'],
+  ['planejar', 'planear'], ['planeje', 'planeie'], ['planejamento', 'planeamento'],
+  ['planejados', 'planeados'], ['planejadas', 'planeadas'], ['planejado', 'planeado'], ['planejada', 'planeada'],
+  ['gerenciar', 'gerir'], ['gerenciamento', 'gestão'],
+  ['aplicativos', 'aplicações'], ['aplicativo', 'aplicação'],
+  ['baixar', 'transferir'], ['baixe', 'transfira'], ['baixou', 'transferiu'], ['baixei', 'transferi'],
+  ['planilhas', 'folhas de cálculo'], ['planilha', 'folha de cálculo'],
+  ['notebooks', 'portáteis'], ['notebook', 'portátil'],
+  ['mouse', 'rato'],
+  ['nota fiscal', 'fatura'],
+  ['parcelamento', 'pagamento em prestações'],
+  ['eletrônicos', 'eletrónicos'], ['eletrônico', 'eletrónico'], ['eletrônica', 'eletrónica'], ['eletrônicas', 'eletrónicas'],
+  ['econômico', 'económico'], ['econômica', 'económica'], ['acadêmico', 'académico'], ['acadêmica', 'académica'],
+  ['gênero', 'género'], ['fenômeno', 'fenómeno'], ['tônico', 'tónico'], ['quilômetros', 'quilómetros'],
+  ['ônibus', 'autocarro'], ['trem', 'comboio'], ['xícara', 'chávena'],
+];
+const capitalize = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+const PT_PT_PATTERNS = PT_PT_TERMS.flatMap(([br, pt]) => [
+  { pattern: new RegExp(`(?<![\\p{L}-])${br}(?![\\p{L}-])`, 'gu'), replacement: pt },
+  { pattern: new RegExp(`(?<![\\p{L}-])${capitalize(br)}(?![\\p{L}-])`, 'gu'), replacement: capitalize(pt) },
+]);
+const europeanPortuguese = (value: string) =>
+  PT_PT_PATTERNS.reduce((text, { pattern, replacement }) => text.replace(pattern, replacement), value);
 
 export function localizeText(value: string, language: LanguageCode, dictionary: TextDictionary = {}): string {
   if (language === 'pt-BR') return value;

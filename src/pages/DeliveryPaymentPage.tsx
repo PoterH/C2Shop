@@ -102,7 +102,8 @@ const questions = [
 ];
 
 function DeliveryIllustration() {
-  return <svg viewBox="0 0 430 300" className="w-full max-w-[430px] h-auto" role="img" aria-label="Pagamento confirmado e entrega por e-mail">
+  const text = useText();
+  return <svg viewBox="0 0 430 300" className="w-full max-w-[430px] h-auto" role="img" aria-label={text("Pagamento confirmado e entrega por e-mail")}>
     <defs><linearGradient id="delivery-card" x2="1" y2="1"><stop stopColor="#fff"/><stop offset="1" stopColor="#dcecff"/></linearGradient><linearGradient id="delivery-envelope" x2="1" y2="1"><stop stopColor="#42c7ff"/><stop offset="1" stopColor="#075fe9"/></linearGradient></defs>
     <circle cx="234" cy="151" r="125" fill="#388bcd" opacity=".12"/><circle cx="234" cy="151" r="100" fill="none" stroke="#78bded" opacity=".22" strokeDasharray="4 8"/>
     <g transform="rotate(-9 210 145)"><rect x="108" y="37" width="209" height="213" rx="22" fill="#020d21" opacity=".25"/><rect x="108" y="27" width="209" height="213" rx="22" fill="url(#delivery-card)"/><rect x="131" y="50" width="42" height="42" rx="12" fill="#0068fa"/><path d="m142 71 7 7 14-17" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round"/><rect x="187" y="57" width="102" height="8" rx="4" fill="#183f68"/><rect x="187" y="75" width="73" height="6" rx="3" fill="#90adc8"/><rect x="131" y="112" width="163" height="6" rx="3" fill="#bfd2e3"/><rect x="131" y="130" width="139" height="6" rx="3" fill="#bfd2e3"/><rect x="131" y="148" width="149" height="6" rx="3" fill="#bfd2e3"/></g>
