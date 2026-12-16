@@ -39,7 +39,9 @@ export async function createCardOrder(input: Omit<CardOrder, 'id'|'created'>) {
   if (url.protocol !== 'https:' || !(url.hostname === 'infinitepay.io' || url.hostname.endsWith('.infinitepay.io'))) throw new Error('Invalid checkout URL');
   return {success:true,url:url.href,orderId:order.id,total:order.amount/100};
 }
-export async function confirmCardOrder(input: any) {
+/** Payment reference sent by the InfinitePay redirect or webhook; validated before use. */
+export type CardConfirmation = { order_nsu?: unknown; transaction_nsu?: unknown; invoice_slug?: unknown; slug?: unknown };
+export async function confirmCardOrder(input: CardConfirmation) {
   if (!infinitePayReady()) throw new Error('Card checkout not configured');
   const id = input.order_nsu;
   const transaction = input.transaction_nsu;

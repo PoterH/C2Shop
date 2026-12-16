@@ -1,7 +1,31 @@
-import { products } from './_products.js';
+import { products, type Product } from './_products.js';
 import { sendConfirmationEmail } from './_email.js';
+import { errorDetails, type ApiRequest, type ApiResponse } from './_http.js';
 
-export default async function handler(req: any, res: any) {
+// Fields read from the Appmax webhook. Appmax has sent them both at the top level and under `data`.
+interface AppmaxPerson { email?: string; firstname?: string; lastname?: string; name?: string }
+interface AppmaxItem { sku?: string; id?: string; product_id?: string; name?: string }
+interface AppmaxFields {
+  event?: string;
+  event_type?: string;
+  status?: string;
+  order_status?: string;
+  order?: { status?: string; id?: string | number };
+  customer?: AppmaxPerson;
+  buyer?: AppmaxPerson;
+  email?: string;
+  customer_email?: string;
+  products?: AppmaxItem[];
+  items?: AppmaxItem[];
+  sku?: string;
+  product_sku?: string;
+  product_id?: string;
+  order_id?: string | number;
+  id?: string | number;
+}
+interface AppmaxPayload extends AppmaxFields { data?: AppmaxFields }
+
+export default async function handler(req: ApiRequest<AppmaxPayload>, res: ApiResponse) {
   // CORS Configuration
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -20,7 +44,7 @@ export default async function handler(req: any, res: any) {
     console.log('--- RECEBIDO WEBHOOK DA APPMAX ---');
     console.log('Payload:', JSON.stringify(payload, null, 2));
 
-    const data = payload.data || {};
+    const data: AppmaxFields = payload.data || {};
 
     const event = (payload.event || payload.event_type || data.event || data.event_type || '').toLowerCase();
     const status = (payload.status || data.status || data.order?.status || payload.order_status || '').toLowerCase();
@@ -84,11 +108,11 @@ export default async function handler(req: any, res: any) {
     }
 
     // Match products in local DB
-    const matchedProducts: any[] = [];
+    const matchedProducts: Product[] = [];
     if (productsArray.length > 0) {
       for (const item of productsArray) {
         const sku = item.sku || item.id || item.product_id;
-        const matched = products.find((p: any) => 
+        const matched = products.find(p =>
           p.slug === sku || 
           p.appmaxSku === sku || 
           p.id === sku || 
@@ -102,7 +126,7 @@ export default async function handler(req: any, res: any) {
 
     // Fallback if no products matched via array
     if (matchedProducts.length === 0 && productSku) {
-      const matched = products.find((p: any) => 
+      const matched = products.find(p =>
         p.slug === productSku || 
         p.appmaxSku === productSku || 
         p.id === productSku
@@ -139,8 +163,8 @@ export default async function handler(req: any, res: any) {
       console.error('Falha ao disparar o e-mail de confirmação via Resend:', emailRes.error);
       return res.status(500).json({ error: 'Falha no envio do e-mail de entrega', details: emailRes.error });
     }
-  } catch (error: any) {
+  } catch (error) {
     console.error('Erro geral ao processar o webhook da Appmax:', error);
-    return res.status(500).json({ error: 'Erro interno no processamento', details: error.message || error });
+    return res.status(500).json({ error: 'Erro interno no processamento', details: errorDetails(error) });
   }
 }

@@ -54,7 +54,7 @@ export async function sendFacebookCapiEvent(input: CapiEventInput): Promise<void
     const lastNameParts = input.buyer?.name?.trim().split(/\s+/).slice(1);
     const lastName = lastNameParts && lastNameParts.length > 0 ? lastNameParts.join(' ') : undefined;
 
-    const userData: Record<string, any> = {
+    const userData: Record<string, unknown> = {
       country: [hashData('br')],
     };
 
@@ -77,7 +77,7 @@ export async function sendFacebookCapiEvent(input: CapiEventInput): Promise<void
       userData.client_user_agent = input.buyer.userAgent;
     }
 
-    const eventPayload: Record<string, any> = {
+    const eventPayload: Record<string, unknown> = {
       event_name: input.eventName,
       event_time: Math.floor(Date.now() / 1000),
       action_source: 'website',
