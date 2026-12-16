@@ -2,7 +2,6 @@ import { loadTextDictionary, type TextDictionary } from '../utils/localeMessages
 import { localizeText } from '../utils/localizeText';
 import { getTrustpilotReviewsLabel } from '../utils/trustpilotMetrics';
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
-import { useCurrency, type CurrencyCode } from './CurrencyContext';
 
 import { detectLanguage, languageFromPath, localizedPath, LANGUAGE_PREFIX, type LanguageCode } from '../utils/locale';
 export type { LanguageCode } from '../utils/locale';
@@ -11,7 +10,6 @@ export interface LanguageInfo {
   code: LanguageCode;
   name: string;
   region: string;
-  defaultCurrency: CurrencyCode;
 }
 
 export const LANGUAGES: Record<LanguageCode, LanguageInfo> = {
@@ -19,25 +17,21 @@ export const LANGUAGES: Record<LanguageCode, LanguageInfo> = {
     code: 'pt-BR',
     name: 'Português (Brasil)',
     region: 'Brasil • R$',
-    defaultCurrency: 'BRL',
   },
   'en': {
     code: 'en',
     name: 'English',
     region: 'United States • Global ($)',
-    defaultCurrency: 'USD',
   },
   'es': {
     code: 'es',
     name: 'Español',
     region: 'Hispanoamérica • España ($)',
-    defaultCurrency: 'USD',
   },
   'pt-PT': {
     code: 'pt-PT',
     name: 'Português (Portugal)',
     region: 'Portugal • Europa ($)',
-    defaultCurrency: 'USD',
   },
 };
 
@@ -155,7 +149,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     cart_checkout: 'Finalizar Compra',
     cart_pay_now: 'Pagar este item agora',
     intl_checkout_badge: 'CHECKOUT INTERNACIONAL',
-    intl_checkout_hint: 'Pagamento internacional pelo WhatsApp: enviamos o pagamento em dólar ($ USD) com o seu pedido.',
+    intl_checkout_hint: 'Preços em reais (R$). Pagamento internacional pelo WhatsApp, cobrado em dólar ou euro pela cotação do checkout no momento do pagamento.',
     intl_modal_title: 'Checkout Internacional Seguro',
     intl_modal_btn: 'Ir para Pagamento Seguro Cakto ($ USD)',
     intl_modal_desc: 'Você será redirecionado para a plataforma blindada da Cakto Internacional, faturado em Dólares ($ USD).',
@@ -276,7 +270,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     cart_checkout: 'Proceed to Checkout',
     cart_pay_now: 'Pay for this item now',
     intl_checkout_badge: 'INTERNATIONAL CHECKOUT',
-    intl_checkout_hint: 'International payment via WhatsApp: we send you the payment in US dollars ($ USD) for your order.',
+    intl_checkout_hint: "Prices are in Brazilian reais (R$). International payment via WhatsApp is charged in US dollars or euros, converted at the checkout's exchange rate when you pay.",
     intl_modal_title: 'Secure International Checkout',
     intl_modal_btn: 'Go to Cakto Secure Checkout ($ USD)',
     intl_modal_desc: 'You will be redirected to the secure Cakto International gateway, billed in US Dollars ($ USD).',
@@ -397,7 +391,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     cart_checkout: 'Finalizar Compra',
     cart_pay_now: 'Pagar este producto ahora',
     intl_checkout_badge: 'CHECKOUT INTERNACIONAL',
-    intl_checkout_hint: 'Pago internacional por WhatsApp: te enviamos el pago en dólares ($ USD) para tu pedido.',
+    intl_checkout_hint: 'Precios en reales brasileños (R$). El pago internacional por WhatsApp se cobra en dólares o euros, convertido al tipo de cambio del checkout en el momento del pago.',
     intl_modal_title: 'Checkout Internacional Seguro',
     intl_modal_btn: 'Ir al Pago Seguro en Cakto ($ USD)',
     intl_modal_desc: 'Serás redirigido a la pasarela blindada de Cakto Internacional facturado en Dólares ($ USD).',
@@ -518,7 +512,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     cart_checkout: 'Finalizar Compra',
     cart_pay_now: 'Pagar este software agora',
     intl_checkout_badge: 'CHECKOUT INTERNACIONAL',
-    intl_checkout_hint: 'Pagamento internacional pelo WhatsApp: enviamos o pagamento em dólares ($ USD) para o seu pedido.',
+    intl_checkout_hint: 'Preços em reais brasileiros (R$). O pagamento internacional pelo WhatsApp é cobrado em dólares ou euros, convertido à taxa de câmbio do checkout no momento do pagamento.',
     intl_modal_title: 'Checkout Internacional Seguro',
     intl_modal_btn: 'Ir para o Pagamento Seguro na Cakto ($ USD)',
     intl_modal_desc: 'Será redirecionado para a plataforma blindada da Cakto Internacional, com faturação em Dólares ($ USD).',
@@ -542,7 +536,6 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { setCurrency } = useCurrency();
 
   const [language, setLanguageState] = useState<LanguageCode>(detectLanguage);
 
@@ -566,13 +559,6 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     try {
       localStorage.setItem('c2tech_language', lang);
     } catch { /* The selected language still works without persistent storage. */ }
-
-    // When international (en, es, pt-PT), standardize currency to USD ($)
-    if (lang === 'pt-BR') {
-      setCurrency('BRL');
-    } else {
-      setCurrency('USD');
-    }
   };
 
   const [dictionaries, setDictionaries] = useState<Partial<Record<'en' | 'es', TextDictionary>>>({});
