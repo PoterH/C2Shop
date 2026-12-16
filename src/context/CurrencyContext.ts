@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 
-export type CurrencyCode = 'BRL' | 'USD';
+// The store shows every price in Brazilian reais, in all four languages. There is no currency conversion.
+export type CurrencyCode = 'BRL';
 
 export interface CurrencyInfo {
   code: CurrencyCode;
@@ -20,24 +21,18 @@ export const CURRENCIES: Record<CurrencyCode, CurrencyInfo> = {
     locale: 'pt-BR',
     decimals: 2,
   },
-  USD: {
-    code: 'USD',
-    symbol: '$',
-    name: 'Dólar Americano',
-    country: 'Global / US ($)',
-    locale: 'en-US',
-    decimals: 2,
-  },
 };
 
 interface CurrencyContextType {
   currency: CurrencyCode;
-  setCurrency: (code: CurrencyCode) => void;
   currencyInfo: CurrencyInfo;
-  rates: Record<CurrencyCode, number>;
-  convertFromBRL: (amountBRL: number) => number;
   formatPrice: (amountBRL: number) => string;
 }
+
+const formatPrice = (amountBRL: number): string =>
+  amountBRL.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+export const currencyValue: CurrencyContextType = { currency: 'BRL', currencyInfo: CURRENCIES.BRL, formatPrice };
 
 export const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
 

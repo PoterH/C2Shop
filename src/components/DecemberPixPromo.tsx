@@ -2,7 +2,6 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
-import { useCurrency } from '../context/CurrencyContext';
 import { useLanguage } from '../context/LanguageContext';
 import './DecemberPixPromo.css';
 
@@ -171,14 +170,13 @@ function burst(stage: HTMLElement | null) {
 }
 
 export function DecemberPixPromo() {
-  const { currency } = useCurrency();
   const { language } = useLanguage();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const copy = COPY[language as keyof typeof COPY] ?? COPY.pt;
 
   const [now] = useState(() => new Date());
-  const active = now.getMonth() === 11 && currency === 'BRL' && !HIDDEN_ON.some((path) => pathname.startsWith(path));
+  const active = now.getMonth() === 11 && language === 'pt-BR' && !HIDDEN_ON.some((path) => pathname.startsWith(path));
 
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
