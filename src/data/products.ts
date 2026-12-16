@@ -1104,25 +1104,25 @@ export const products: Product[] = [
   },
   {
     id: 'solidworks_2026',
-    keywords: ['solidworks', '2025', '2026', 'cad', 'engenharia', 'mecanica', '3d', 'simulacao'],
+    keywords: ['solidworks', '2025', '2026', '2027', 'sp0', 'cad', 'engenharia', 'mecanica', '3d', 'simulacao'],
     slug: 'solidworks-2026',
     name: 'SolidWorks Premium',
     category: 'Engenharia e Arquitetura',
     compatibility: 'Windows',
-    version: '2025 e 2026 Premium (64-bits)',
-    description: 'Modelagem mecânica 3D, conjuntos complexos e simulações físicas avançadas. Versões 2025 e 2026 Premium.',
-    longDescription: 'O SolidWorks Premium é o padrão global da indústria mecânica para modelagem tridimensional de peças, conjuntos de grande porte, testes de resistência (FEA) e detalhamento de chapas metálicas. Essencial para projetistas industriais e engenheiros que exigem precisão paramétrica absoluta. Disponível nas edições completas 2025 e 2026 Premium.',
-    price: 167.90,
+    version: '2025, 2026 e 2027 Premium (64-bits)',
+    description: 'Modelagem mecânica 3D, conjuntos complexos e simulações físicas avançadas. Versões 2025, 2026 e 2027 Premium.',
+    longDescription: 'O SolidWorks Premium é o padrão global da indústria mecânica para modelagem tridimensional de peças, conjuntos de grande porte, testes de resistência (FEA) e detalhamento de chapas metálicas. Essencial para projetistas industriais e engenheiros que exigem precisão paramétrica absoluta. Disponível nas edições completas 2025, 2026 e 2027 Premium. O SolidWorks 2027 Premium é a versão SP0.0 e inclui todo o pacote SolidWorks completo.',
+    price: 137.90,
     originalPrice: 298.00,
     checkoutUrl: 'https://pay.cakto.com.br/7hh4cvt_847441',
-    imageUrl: "/images/products/solidworks_2026-card-45-20261111.webp",
+    imageUrl: "/images/products/solidworks_2027-card-47-20261216.webp",
     licenseOptions: [
       {
         quantity: 2025,
         label: 'SolidWorks 2025 Premium',
         platform: 'Windows',
         year: '2025',
-        price: 167.90,
+        price: 137.90,
         originalPrice: 268.00,
         checkoutUrl: 'https://pay.cakto.com.br/37dp6zs',
         downloadSlug: 'solidworks-2025',
@@ -1133,16 +1133,30 @@ export const products: Product[] = [
         label: 'SolidWorks 2026 Premium',
         platform: 'Windows',
         year: '2026',
-        price: 187.90,
+        price: 167.90,
         originalPrice: 298.00,
         checkoutUrl: 'https://pay.cakto.com.br/7hh4cvt_847441',
         downloadSlug: 'solidworks-2026',
         imageUrl: "/images/products/solidworks_2026-card-45-20261111.webp"
+      },
+      {
+        quantity: 2027,
+        label: 'SolidWorks 2027 Premium (SP0.0)',
+        platform: 'Windows',
+        year: '2027',
+        price: 187.90,
+        originalPrice: 318.00,
+        checkoutUrl: '',
+        downloadSlug: 'solidworks-2027',
+        featured: true,
+        imageUrl: "/images/products/solidworks_2027-card-47-20261216.webp",
+        driveUrl: 'https://drive.google.com/drive/folders/1oQw17H7zfi-iv3NVbqzgdL7ZP1M4xHD0?usp=sharing'
       }
     ],
     features: [
       'Versão completa e funcional',
-      'Edições 2025 e 2026 Premium inclusas',
+      'Edições 2025, 2026 e 2027 Premium inclusas',
+      'SolidWorks 2027 Premium SP0.0 com o pacote SolidWorks completo',
       'Acesso vitalício para uso ilimitado',
       'Instalação assistida inclusa',
       'Entrega automática no e-mail após o pagamento',
@@ -2773,7 +2787,7 @@ export function getProductBySlug(slug: string): Product | undefined {
   if (slug === 'office-2024') {
     return products.find(p => p.slug === 'office-2024-professional-plus');
   }
-  if (slug === 'solidworks-2025' || slug === 'solidworks') {
+  if (slug === 'solidworks-2025' || slug === 'solidworks-2027' || slug === 'solidworks') {
     return products.find(p => p.slug === 'solidworks-2026');
   }
   if (slug === 'vray-7' || slug === 'vray' || slug === 'chaos-vray') {

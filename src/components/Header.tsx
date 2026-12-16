@@ -282,7 +282,7 @@ const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
         seeAllLink: catalogLink('Cálculo, Estruturas & Render'),
         items: [
           { name: 'V-Ray 7 para SketchUp/3ds Max', slug: 'vray-7-windows' },
-          { name: 'SolidWorks 2026 Premium', slug: 'solidworks-2026' },
+          { name: 'SolidWorks 2027 Premium', slug: 'solidworks-2026' },
           { name: 'AltoQi Eberick + Builder (2024 a 2026)', slug: 'eberick-builder-2025' },
           { name: 'Chaos Enscape 3D Real-Time', slug: 'chaos-enscape-windows' },
           { name: 'CYPE Completo (2025.d e 2026.a)', slug: 'cypecad-2026' },

@@ -58,6 +58,7 @@ const galleryImages: Record<string, string> = {
 "/images/products/sisdea_2025-card-44-20261111.webp": "/images/product-gallery/sisdea_2025-card-44-20261111.webp",
 "/images/products/solidworks_2026-card-45-20261111.webp": "/images/product-gallery/solidworks_2026-card-45-20261111.webp",
 "/images/products/solidworks_2026-card-46-20261111.webp": "/images/product-gallery/solidworks_2026-card-46-20261111.webp",
+"/images/products/solidworks_2027-card-47-20261216.webp": "/images/product-gallery/solidworks_2027-card-47-20261216.webp",
 "/images/products/revit_2027-card-47-20261111.webp": "/images/product-gallery/revit_2027-card-47-20261111.webp",
 "/images/products/revit_2027-card-48-20261111.webp": "/images/product-gallery/revit_2027-card-48-20261111.webp",
 "/images/products/revit_2027-card-49-20261111.webp": "/images/product-gallery/revit_2027-card-49-20261111.webp",

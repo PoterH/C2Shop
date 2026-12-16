@@ -32,7 +32,7 @@ const MICROSOFT_SLUGS: string[] = CATALOG_SECTIONS
   .find((group) => group.title === 'Microsoft Office & Windows')?.slugs ?? [];
 
 const heroGridCards: GridMotionItem[] = [
-  'solidworks-2026', 'office-2024', '05', '07', '17', '20', '28', 'archicad-30', '41', 'rhinoceros-9', '48',
+  'solidworks-2027', 'office-2024', '05', '07', '17', '20', '28', 'archicad-30', '41', 'rhinoceros-9', '48',
   '52', '53', '55', '59', '65', 'illustrator-2026', 'cype-2026', '78', '93', 'premiere-pro-2026', 'project-pro-2024',
 ].map((card) => ({ src: `/images/grid-cards/trimmed/card-${card}.png` }));
 
