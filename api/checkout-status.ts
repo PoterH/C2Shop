@@ -1,7 +1,8 @@
 import { getEfiChargesInstance } from './_efi.js';
+import { errorDetails, firstValue, type ApiRequest, type ApiResponse } from './_http.js';
 import { getEfiInstance, isMockMode } from './_efi.js';
 
-export default async function handler(req: any, res: any) {
+export default async function handler(req: ApiRequest, res: ApiResponse) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -14,7 +15,9 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Método não permitido' });
   }
 
-  const { txid, created, chargeId } = req.query;
+  const txid = firstValue(req.query.txid);
+  const created = firstValue(req.query.created);
+  const chargeId = firstValue(req.query.chargeId);
 
   if (chargeId) {
     if(!/^\d+$/.test(String(chargeId)))return res.status(400).json({error:'Cobrança inválida'});
@@ -59,11 +62,11 @@ export default async function handler(req: any, res: any) {
       success: true,
       status: response.status, // ativa, concluida, removida pelo usuario, etc.
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Erro ao consultar status do Pix:', error);
     return res.status(500).json({ 
       error: 'Erro ao consultar status no Efí Bank', 
-      details: error.message || error 
+      details: errorDetails(error)
     });
   }
 }

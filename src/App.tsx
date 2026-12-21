@@ -21,9 +21,10 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then(module => ({ d
 const DecemberPixPromo = lazy(() => import('./components/DecemberPixPromo').then(module => ({ default: module.DecemberPixPromo })));
 const ThankYouPage = lazy(() => import('./pages/ThankYouPage').then(module => ({ default: module.ThankYouPage })));
 
-import { CartProvider } from './context/CartContext';
-import { CurrencyProvider } from './context/CurrencyContext';
-import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { CartProvider } from './context/CartProvider';
+import { CurrencyProvider } from './context/CurrencyProvider';
+import { LanguageProvider } from './context/LanguageProvider';
+import { useLanguage } from './context/LanguageContext';
 import { LanguageSuggestion } from './components/LanguageSuggestion';
 import { CartDrawer } from './components/CartDrawer';
 import { trackPageView } from './utils/pixel';

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Play } from 'lucide-react';
 
 interface YouTubeTutorialProps {
@@ -12,7 +12,12 @@ interface YouTubeTutorialProps {
 export function YouTubeTutorial({ videoId, title, className = '' }: YouTubeTutorialProps) {
   const [playing, setPlaying] = useState(false);
 
-  useEffect(() => setPlaying(false), [videoId]);
+  // Back to the thumbnail when another video is shown (state adjusted during render, not in an effect).
+  const [shownVideoId, setShownVideoId] = useState(videoId);
+  if (shownVideoId !== videoId) {
+    setShownVideoId(videoId);
+    setPlaying(false);
+  }
 
   return (
     <div className={`relative w-full aspect-video overflow-hidden rounded-xl bg-slate-900 ${className}`}>

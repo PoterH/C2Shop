@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { deliveryItems, extractionPassword, getDownloadLink, isActivationKey } from './_downloads.js';
+import { errorDetails } from './_http.js';
 
 
 export function getResendApiKey() {
@@ -43,7 +44,7 @@ export function getResendFromEmail() {
         }
       }
     }
-  } catch (err) {
+  } catch {
     // ignorar
   }
   return process.env.RESEND_FROM_EMAIL || 'C2Tech <onboarding@resend.dev>';
@@ -351,8 +352,8 @@ export async function sendConfirmationEmail({
 
     console.log(`E-mail enviado com sucesso via Resend para ${buyerEmail}. ID:`, result.id);
     return { success: true, id: result.id };
-  } catch (error: any) {
+  } catch (error) {
     console.error('Falha ao enviar e-mail via Resend:', error);
-    return { success: false, error: error.message || error };
+    return { success: false, error: errorDetails(error) };
   }
 }

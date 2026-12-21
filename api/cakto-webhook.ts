@@ -1,8 +1,38 @@
 import { products } from './_products.js';
 import { sendConfirmationEmail } from './_email.js';
 import { sendFacebookCapiEvent } from './_fbCapi.js';
+import { errorDetails, type ApiRequest, type ApiResponse } from './_http.js';
 
-export default async function handler(req: any, res: any) {
+// Fields read from the Cakto webhook. Cakto has sent them both at the top level and under `data`.
+interface CaktoPerson { email?: string; name?: string; phone?: string }
+interface CaktoItem { slug?: string; id?: string; product_id?: string; offer_id?: string; name?: string; title?: string; checkout_url?: string }
+interface CaktoFields {
+  secret?: string;
+  token?: string;
+  event?: string;
+  event_type?: string;
+  status?: string;
+  order?: { status?: string; id?: string; amount?: number | string };
+  buyer?: CaktoPerson;
+  customer?: CaktoPerson;
+  payer?: CaktoPerson;
+  email?: string;
+  name?: string;
+  phone?: string;
+  items?: CaktoItem[];
+  product?: { slug?: string; id?: string; name?: string };
+  product_id?: string;
+  offer?: { product_id?: string; code?: string; id?: string; url?: string; name?: string };
+  id?: string;
+  order_id?: string;
+  reference?: string;
+  checkout_url?: string;
+  amount?: number | string;
+  total?: number | string;
+}
+interface CaktoPayload extends CaktoFields { data?: CaktoFields }
+
+export default async function handler(req: ApiRequest<CaktoPayload>, res: ApiResponse) {
   // Configuração de CORS para desenvolvimento local
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -42,7 +72,7 @@ export default async function handler(req: any, res: any) {
 
     console.log('Payload:', JSON.stringify(payload, null, 2));
 
-    const data = payload.data || {};
+    const data: CaktoFields = payload.data || {};
 
     const eventType = payload.event || payload.event_type || data.event || data.event_type || payload.status || '';
     const status = payload.status || data.status || data.order?.status || '';
@@ -97,7 +127,7 @@ export default async function handler(req: any, res: any) {
       const offerLower = (offerUrlOrCode || '').toLowerCase().trim();
 
       // 1. Tenta casar primeiro com uma opção específica de versão (licenseOptions)
-      for (const p of products as any[]) {
+      for (const p of products) {
         if (Array.isArray(p.licenseOptions)) {
           // 1a. Match exato por downloadSlug ou código do link da Cakto
           for (const opt of p.licenseOptions) {
@@ -122,7 +152,7 @@ export default async function handler(req: any, res: any) {
           const baseName = p.name.toLowerCase().replace('autodesk ', '').trim();
           if (nameLower && (nameLower.includes(baseName) || baseName.includes(nameLower))) {
             const wantsMac = nameLower.includes('mac') || skuLower.includes('mac');
-            const matchedOpt = p.licenseOptions.find((opt: any) => {
+            const matchedOpt = p.licenseOptions.find(opt => {
               const optYear = String(opt.year || '').toLowerCase();
               const optPlat = String(opt.platform || '').toLowerCase();
               const isMacOpt = optPlat.includes('mac');
@@ -140,7 +170,7 @@ export default async function handler(req: any, res: any) {
       }
 
       // 2. Match direto no produto principal
-      const matched = (products as any[]).find((p: any) => {
+      const matched = products.find(p => {
         const pName = p.name.toLowerCase();
         const pCheckoutCode = ((p.checkoutUrl || '').toLowerCase().split('/').pop() || '');
         return (
@@ -166,7 +196,7 @@ export default async function handler(req: any, res: any) {
       '';
 
     // Match products in local DB
-    const matchedProducts: any[] = [];
+    const matchedProducts: Array<{ slug: string; name: string; price: number }> = [];
     if (itemsArray.length > 0) {
       for (const item of itemsArray) {
         const sku = item.slug || item.id || item.product_id || item.offer_id;
@@ -245,8 +275,8 @@ export default async function handler(req: any, res: any) {
       console.error('Falha ao disparar o e-mail de confirmação via Resend:', emailRes.error);
       return res.status(500).json({ error: 'Falha no envio do e-mail de entrega', details: emailRes.error });
     }
-  } catch (error: any) {
+  } catch (error) {
     console.error('Erro geral ao processar o webhook da Cakto:', error);
-    return res.status(500).json({ error: 'Erro interno no processamento', details: error.message || error });
+    return res.status(500).json({ error: 'Erro interno no processamento', details: errorDetails(error) });
   }
 }

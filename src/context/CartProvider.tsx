@@ -1,35 +1,10 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { currentProductSlug, products } from '../data/products';
 import { cartItemKey, itemTotal } from '../utils/cart';
 import type { Product, LicenseOption } from '../data/products';
 import { trackEvent } from '../utils/pixel';
 import { orderBumpPrice } from '../data/orderBumps';
-
-interface CartContextType {
-  cartItems: Product[];
-  cartAddVersion: number;
-  isCartOpen: boolean;
-  couponCode: string;
-  subtotal: number;
-  discountAmount: number;
-  total: number;
-  discountPercentage: number;
-  addToCart: (
-    product: Product,
-    subOption?: 'recurrent' | 'avulso',
-    licenseOption?: LicenseOption,
-    deviceCount?: number
-  ) => void;
-  addOrderBump: (product: Product, licenseOption?: LicenseOption) => void;
-  removeFromCart: (productId: string) => void;
-  clearCart: () => void;
-  updateQuantity: (key: string, quantity: number) => void;
-  setIsCartOpen: (isOpen: boolean) => void;
-  applyCoupon: (code: string) => { success: boolean; message: string };
-  removeCoupon: () => void;
-}
-
-const CartContext = createContext<CartContextType | undefined>(undefined);
+import { CartContext } from './CartContext';
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cartItems, setCartItems] = useState<Product[]>(() => {
@@ -219,12 +194,4 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       {children}
     </CartContext.Provider>
   );
-};
-
-export const useCart = () => {
-  const context = useContext(CartContext);
-  if (context === undefined) {
-    throw new Error('useCart must be used within a CartProvider');
-  }
-  return context;
 };

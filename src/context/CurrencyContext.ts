@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from 'react';
+import { createContext, useContext } from 'react';
 
 // The store shows every price in Brazilian reais, in all four languages. There is no currency conversion.
 export type CurrencyCode = 'BRL';
@@ -32,13 +32,9 @@ interface CurrencyContextType {
 const formatPrice = (amountBRL: number): string =>
   amountBRL.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-const value: CurrencyContextType = { currency: 'BRL', currencyInfo: CURRENCIES.BRL, formatPrice };
+export const currencyValue: CurrencyContextType = { currency: 'BRL', currencyInfo: CURRENCIES.BRL, formatPrice };
 
-const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
-
-export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>
-);
+export const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
 
 export const useCurrency = (): CurrencyContextType => {
   const ctx = useContext(CurrencyContext);

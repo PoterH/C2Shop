@@ -235,12 +235,15 @@ const ProductDetailContent: React.FC = () => {
     );
   }, [product]);
 
-  useEffect(() => {
+  // Reset the selection when another product is opened (state adjusted during render, not in an effect).
+  const [shownProduct, setShownProduct] = useState(product);
+  if (shownProduct !== product) {
+    setShownProduct(product);
     setSelectedLicenseOption(defaultLicenseOption(product?.licenseOptions));
     setQuantity(1);
     setActiveThumbIndex(0);
     setShowAllReviews(false);
-  }, [product]);
+  }
 
   useEffect(() => {
     if (product) {

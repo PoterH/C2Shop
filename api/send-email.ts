@@ -3,8 +3,25 @@ import { products } from './_products.js';
 import { getEfiInstance, isMockMode } from './_efi.js';
 import { sendConfirmationEmail } from './_email.js';
 import { sendFacebookCapiEvent } from './_fbCapi.js';
+import { errorDetails, firstValue, type ApiRequest, type ApiResponse } from './_http.js';
+import type { Product } from './_products.js';
 
-export default async function handler(req: any, res: any) {
+interface EmailItemInput {
+  slug: string;
+  name?: string;
+  price?: number;
+}
+
+interface SendEmailBody {
+  txid?: string;
+  productSlug?: string;
+  products?: EmailItemInput[];
+  buyer?: { name?: string; email?: string; phone?: string };
+  subOption?: string;
+  paymentMethod?: string;
+}
+
+export default async function handler(req: ApiRequest<SendEmailBody>, res: ApiResponse) {
   // Configuração de CORS para desenvolvimento local e chamadas de produção
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -30,7 +47,7 @@ export default async function handler(req: any, res: any) {
     catch{return res.status(502).json({error:'Falha ao entregar boleto confirmado.'});}
   }
   // Backwards compatibility for single productSlug and array of products
-  let emailItems: Array<{ slug: string }> = [];
+  let emailItems: EmailItemInput[] = [];
   if (items && Array.isArray(items)) {
     emailItems = items;
   } else if (productSlug) {
@@ -38,12 +55,12 @@ export default async function handler(req: any, res: any) {
   }
 
   // Find all matched products
-  const matchedProducts: any[] = [];
+  const matchedProducts: Array<Product & { customSlug: string; customName: string }> = [];
   for (const item of emailItems) {
-    let matched = products.find((p: any) => p.slug === item.slug);
+    let matched = products.find(p => p.slug === item.slug);
     if (!matched) {
-      matched = products.find((p: any) =>
-        p.licenseOptions?.some((opt: any) => opt.downloadSlug === item.slug)
+      matched = products.find(p =>
+        p.licenseOptions?.some(opt => opt.downloadSlug === item.slug)
       );
     }
     if (!matched) {
@@ -52,7 +69,7 @@ export default async function handler(req: any, res: any) {
     matchedProducts.push({
       ...matched,
       customSlug: item.slug,
-      customName: (item as any).name || matched.name,
+      customName: item.name || matched.name,
     });
   }
 
@@ -76,11 +93,11 @@ export default async function handler(req: any, res: any) {
           status: response.status 
         });
       }
-    } catch (err: any) {
+    } catch (err) {
       console.error('Erro ao verificar status do Pix no Efí Bank:', err);
       return res.status(500).json({ 
         error: 'Erro de comunicação ao verificar status de pagamento com o Efí Bank.', 
-        details: err.message || err 
+        details: errorDetails(err)
       });
     }
   }
@@ -112,8 +129,8 @@ export default async function handler(req: any, res: any) {
       });
     }
     const totalValue = processedProducts.reduce((acc, item) => acc + item.price, 0);
-    const clientIp = (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() || req.socket?.remoteAddress;
-    const userAgent = req.headers['user-agent'];
+    const clientIp = firstValue(req.headers['x-forwarded-for'])?.split(',')[0]?.trim() || req.socket?.remoteAddress;
+    const userAgent = firstValue(req.headers['user-agent']);
 
     // Dispara evento Purchase via API de Conversões (deduplicado com navegador via eventId = txid)
     await sendFacebookCapiEvent({
@@ -149,8 +166,8 @@ export default async function handler(req: any, res: any) {
     }
 
     return res.status(200).json({ success: true, message: 'E-mail enviado com sucesso!' });
-  } catch (err: any) {
+  } catch (err) {
     console.error('Erro interno ao disparar e-mail de confirmação:', err);
-    return res.status(500).json({ error: 'Erro interno ao disparar e-mail', details: err.message || err });
+    return res.status(500).json({ error: 'Erro interno ao disparar e-mail', details: errorDetails(err) });
   }
 }

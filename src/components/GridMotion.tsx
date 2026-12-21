@@ -147,7 +147,10 @@ export function GridMotion({
     fade: clamp(fade, 0, 1),
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+  // The animation loop reads the latest settings without restarting; refs are updated after render.
+  useEffect(() => {
+    settingsRef.current = settings;
+  });
 
   const layout = useMemo(() => {
     const { width, height } = size;

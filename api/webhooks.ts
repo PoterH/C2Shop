@@ -3,8 +3,15 @@ import { MercadoPagoConfig, Payment } from 'mercadopago';
 import { sendConfirmationEmail } from './_email.js';
 import { products } from './_products.js';
 import { sendFacebookCapiEvent } from './_fbCapi.js';
+import { firstValue, type ApiRequest, type ApiResponse } from './_http.js';
 
-export default async function handler(req: any, res: any) {
+interface MercadoPagoNotification {
+  type?: string;
+  action?: string;
+  data?: { id?: string | number };
+}
+
+export default async function handler(req: ApiRequest<MercadoPagoNotification>, res: ApiResponse) {
   // CORS configuration
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -19,8 +26,8 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
-    const xSignature = req.headers['x-signature'];
-    const xRequestId = req.headers['x-request-id'];
+    const xSignature = firstValue(req.headers['x-signature']);
+    const xRequestId = firstValue(req.headers['x-request-id']);
 
     if (!xSignature || !xRequestId) {
       console.warn('Webhook Mercado Pago recusado: Faltando cabeçalhos de segurança (x-signature ou x-request-id).');
@@ -39,7 +46,7 @@ export default async function handler(req: any, res: any) {
     }
 
     // O id do evento geralmente vem em req.body.data.id ou req.query['data.id']
-    const dataId = req.body?.data?.id || req.query?.['data.id'] || '';
+    const dataId = req.body?.data?.id || firstValue(req.query?.['data.id']) || '';
 
     // Monta o "manifesto" id:requestId:ts (modelo mais recente de validação)
     const manifest = `id:${dataId};request-id:${xRequestId};ts:${ts};`;
@@ -65,7 +72,7 @@ export default async function handler(req: any, res: any) {
     console.log(`Webhook Mercado Pago Validado com Sucesso! (Evento ID: ${dataId})`);
     console.log('Detalhes do evento:', req.body);
 
-    const type = req.body?.type || req.query?.topic || req.body?.action || req.query?.type || '';
+    const type = req.body?.type || firstValue(req.query?.topic) || req.body?.action || firstValue(req.query?.type) || '';
     
     if (type.includes('payment') || type === 'payment') {
       const mpAccessToken = process.env.MERCADOPAGO_ACCESS_TOKEN;
@@ -78,12 +85,12 @@ export default async function handler(req: any, res: any) {
           console.log('Dados do pagamento (Mercado Pago):', paymentData.status);
           
           if (paymentData.status === 'approved' || paymentData.status === 'authorized' || paymentData.status === 'accredited') {
-            const payerEmail = paymentData.payer?.email || (paymentData.additional_info?.payer as any)?.email || '';
+            const payerEmail = paymentData.payer?.email || (paymentData.additional_info?.payer as { email?: string } | undefined)?.email || '';
             const description = paymentData.description || '';
             const paymentMethod = paymentData.payment_type_id === 'ticket' ? 'boleto' : 'credit_card';
             
             // Tenta identificar o produto comprado
-            let matchedProduct = products.find(p => description.includes(p.name) || (paymentData.additional_info?.items && paymentData.additional_info.items.some((i: any) => i.title === p.name || i.description === p.name)));
+            const matchedProduct = products.find(p => description.includes(p.name) || (paymentData.additional_info?.items && paymentData.additional_info.items.some(i => i.title === p.name || i.description === p.name)));
             
             if (payerEmail) {
               const paidAmount = Number(paymentData.transaction_amount) || (matchedProduct ? matchedProduct.price : 0);
@@ -129,7 +136,7 @@ export default async function handler(req: any, res: any) {
 
     // Responder com sucesso para que o Mercado Pago saiba que recebemos
     return res.status(200).json({ success: true, message: 'Webhook recebido e autenticado com sucesso.' });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Erro no processamento do Webhook Mercado Pago:', error);
     return res.status(500).json({ error: 'Erro interno no processamento' });
   }

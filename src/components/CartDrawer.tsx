@@ -11,8 +11,8 @@ export function CartDrawer() {
   const { formatPrice } = useCurrency();
   const text = useText();
   const { pathname } = useLocation();
-  useEffect(() => { setIsCartOpen(false); }, [pathname]);
-  useEffect(() => { if (!isCartOpen) return; const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setIsCartOpen(false); }; window.addEventListener('keydown', escape); return () => window.removeEventListener('keydown', escape); }, [isCartOpen]);
+  useEffect(() => { setIsCartOpen(false); }, [pathname, setIsCartOpen]);
+  useEffect(() => { if (!isCartOpen) return; const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setIsCartOpen(false); }; window.addEventListener('keydown', escape); return () => window.removeEventListener('keydown', escape); }, [isCartOpen, setIsCartOpen]);
   if (!isCartOpen || pathname === '/checkout' || pathname === '/carrinho') return null;
   return <aside aria-label={text('Seu carrinho')} className="cart-drawer fixed right-0 top-0 bottom-0 z-50 w-[min(390px,100vw)] bg-white border-l border-slate-200 shadow-2xl flex flex-col animate-cart-enter">
     <div className="p-5 border-b border-slate-200 flex items-center justify-between"><h2 className="text-xl font-bold flex items-center gap-2"><ShoppingBag size={21} />{text('Seu carrinho')}</h2><button onClick={() => setIsCartOpen(false)} aria-label={text('Fechar carrinho')} className="motion-press p-2 hover:bg-slate-100 rounded-lg focus-visible:outline-2 focus-visible:outline-action-primary focus-visible:outline-offset-2"><X size={20} /></button></div>

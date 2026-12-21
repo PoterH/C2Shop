@@ -1,6 +1,15 @@
 import { getResendApiKey, getResendFromEmail } from './_email.js';
+import type { ApiRequest, ApiResponse } from './_http.js';
 
-export default async function handler(req: any, res: any) {
+interface QuestionBody {
+  name?: string;
+  email?: string;
+  phone?: string;
+  productName?: string;
+  question?: string;
+}
+
+export default async function handler(req: ApiRequest<QuestionBody>, res: ApiResponse) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -69,8 +78,8 @@ export default async function handler(req: any, res: any) {
     }
 
     return res.status(200).json({ success: true, message: 'Pergunta enviada com sucesso!' });
-  } catch (err: any) {
+  } catch (err) {
     console.error('Exceção ao enviar pergunta:', err);
-    return res.status(500).json({ success: false, error: err.message || 'Erro interno' });
+    return res.status(500).json({ success: false, error: (err instanceof Error && err.message) || 'Erro interno' });
   }
 }

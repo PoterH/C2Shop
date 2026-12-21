@@ -34,7 +34,7 @@ export function isAppmaxMockMode(): boolean {
 const BASE_URL = 'https://admin.appmax.com.br/api/v3';
 
 // Base API requester
-async function requestAppmax(endpoint: string, payload: any) {
+async function requestAppmax(endpoint: string, payload: Record<string, unknown>) {
   const token = getAppmaxToken();
   const url = `${BASE_URL}${endpoint}`;
   

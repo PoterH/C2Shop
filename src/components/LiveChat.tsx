@@ -19,10 +19,11 @@ declare global {
 
 export function LiveChat() {
   const { language } = useLanguage();
-  const [ready, setReady] = useState(false);
+  // Tawk may already be loaded when this component remounts (e.g. after navigation).
+  const [ready, setReady] = useState(() => Boolean(window.Tawk_API?.maximize));
   const [opening, setOpening] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const [status, setStatus] = useState('offline');
+  const [status, setStatus] = useState(() => (window.Tawk_API?.maximize && window.Tawk_API.getStatus?.()) || 'offline');
   const [unread, setUnread] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -34,7 +35,6 @@ export function LiveChat() {
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 1024px)');
-    let loadTimer: ReturnType<typeof setTimeout> | undefined;
     let failureTimer: ReturnType<typeof setTimeout> | undefined;
     let alive = true;
     const api = window.Tawk_API = window.Tawk_API || {};
@@ -63,6 +63,7 @@ export function LiveChat() {
     };
     api.onChatMessageAgent = () => { if (alive && !expandedRef.current) setUnread(true); };
     const load = () => {
+      if (api.maximize) { if (alive) { setReady(true); setStatus(api.getStatus?.() || 'offline'); } return; }
       if (!desktop.matches || document.getElementById('c2tech-tawk-script')) return;
       window.Tawk_LoadStart = new Date();
       const script = document.createElement('script');
@@ -79,8 +80,7 @@ export function LiveChat() {
       if (desktop.matches) load();
       else { api.hideWidget?.(); expandedRef.current = false; setExpanded(false); }
     };
-    if (api.maximize) { setReady(true); setStatus(api.getStatus?.() || 'offline'); }
-    loadTimer = setTimeout(load, 1200);
+    const loadTimer = setTimeout(load, 1200);
     desktop.addEventListener('change', resize);
     return () => { api.hideWidget?.(); alive = false; clearTimeout(loadTimer); clearTimeout(failureTimer); desktop.removeEventListener('change', resize); };
   }, [attempt]);

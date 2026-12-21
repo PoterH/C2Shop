@@ -36,7 +36,7 @@ export interface Product {
   bundle?: string[];
   /** Added from the checkout order bump: priced with its discount (see data/orderBumps.ts). */
   orderBump?: boolean;
-  reviews?: any[];
+  reviews?: ProductReview[];
   keywords?: string[];
   isRecommended?: boolean;
   ean13?: string;
@@ -46,6 +46,16 @@ export interface Product {
   internationalCheckoutUrl?: string;
   /** Software language, shown on the card instead of the version. */
   language?: string;
+}
+
+export interface ProductReview {
+  id: string;
+  userId: string;
+  userName: string;
+  rating: number;
+  comment: string;
+  date: string;
+  verified?: boolean;
 }
 
 export interface LicenseOption {

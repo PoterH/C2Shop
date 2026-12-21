@@ -103,7 +103,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ product, isOpen, o
 
   // Timer countdown for Pix
   useEffect(() => {
-    let timerInterval: any = null;
+    let timerInterval: ReturnType<typeof setInterval> | undefined;
     if (currentStep === 'pix_waiting') {
       timerInterval = setInterval(() => {
         setTimeLeft((prev) => {
@@ -342,17 +342,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ product, isOpen, o
       }, `pix_info_${data.txid}`);
 
       // Start status polling
-      startPolling(data.txid, Date.now());
-    } catch (err: any) {
+      startPolling(data.txid);
+    } catch (err) {
       console.error(err);
-      setErrorMessage(err.message || 'Houve um erro de conexão. Tente novamente.');
+      setErrorMessage((err instanceof Error && err.message) || 'Houve um erro de conexão. Tente novamente.');
     } finally {
       setLoading(false);
     }
   };
 
   // Start polling checkout status
-  const startPolling = (txid: string, creationTime: number) => {
+  const startPolling = (txid: string) => {
+    const creationTime = Date.now();
     if (pollingIntervalRef.current) clearInterval(pollingIntervalRef.current);
 
     pollingIntervalRef.current = setInterval(async () => {
@@ -484,9 +485,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ product, isOpen, o
       });
 
       clearCart();
-    } catch (err: any) {
+    } catch (err) {
       console.error(err);
-      setErrorMessage(err.message || 'Houve um erro ao gerar o boleto. Tente novamente.');
+      setErrorMessage((err instanceof Error && err.message) || 'Houve um erro ao gerar o boleto. Tente novamente.');
     } finally {
       setLoading(false);
     }
