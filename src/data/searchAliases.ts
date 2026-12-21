@@ -26,6 +26,7 @@ export const SEARCH_ALIASES: Record<string, string[]> = {
   rhinoceros_8: ['rhino', 'rhino 3d', 'grasshopper'],
   zwcad_2026: ['similar ao autocad', 'dwg'],
   tekla_2026: ['estrutura metálica', 'trimble'],
+  sap2000_26: ['sap 2000', 'csi', 'cálculo estrutural', 'análise estrutural', 'elementos finitos', 'estruturas', 'concreto', 'aço'],
   office_25_win: ['pacote office', 'word', 'excel', 'powerpoint', 'outlook', 'access', 'planilha', 'office 365'],
   office_2024_mac: ['pacote office', 'word', 'excel', 'powerpoint', 'outlook', 'planilha'],
   office_2021_win: ['pacote office', 'word', 'excel', 'powerpoint', 'outlook', 'access', 'planilha'],
@@ -82,6 +83,7 @@ export const SEARCH_BRANDS: Record<string, string> = {
   filmora_15: 'Wondershare',
   promob_professional_2025: 'Cyncly',
   promob_enterprise_2024: 'Cyncly',
+  sap2000_26: 'CSI',
 };
 
 /** Words that say nothing about which product is wanted. */

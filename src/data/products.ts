@@ -1331,6 +1331,36 @@ export const products: Product[] = [
     }
   },
   {
+    id: 'sap2000_26',
+    keywords: ['sap2000', 'sap 2000', 'csi', 'ultimate', '26', 'engenharia', 'estruturas', 'calculo estrutural', 'analise estrutural', 'elementos finitos', 'concreto', 'aco', 'cad'],
+    slug: 'sap2000-ultimate-26',
+    name: 'CSI SAP2000 Ultimate 26',
+    category: 'Engenharia e Arquitetura',
+    compatibility: 'Windows',
+    version: '26 Ultimate (64-bits)',
+    description: 'Análise e dimensionamento estrutural por elementos finitos para estruturas de concreto, aço e pontes.',
+    longDescription: 'O CSI SAP2000 Ultimate 26 é referência mundial em análise e dimensionamento estrutural, integrando modelagem 3D intuitiva, motor avançado de elementos finitos e verificação de estruturas de concreto armado, aço, madeira e mista. A edição Ultimate inclui análises estáticas e dinâmicas, lineares e não lineares, além de recursos para pontes, edifícios, torres e estruturas industriais em licença vitalícia para Windows.',
+    price: 99.90,
+    originalPrice: 159.90,
+    checkoutUrl: '',
+    imageUrl: '/images/products/sap2000-ultimate-26.webp',
+    features: [
+      'Edição Ultimate 26 completa e funcional para Windows (64-bits)',
+      'Acesso vitalício sem mensalidades ou anuidades',
+      'Instalação assistida e tutorial passo a passo em vídeo inclusos',
+      'Entrega imediata por e-mail após a confirmação do pagamento',
+      'Suporte técnico dedicado via WhatsApp com garantia de 30 dias',
+      'Pronto para uso imediato'
+    ],
+    requirements: {
+      os: 'Windows 10 ou 11 (64-bits)',
+      cpu: 'Intel Core i5 / AMD Ryzen 5 ou superior (Recomendado i7/Ryzen 7)',
+      ram: '8 GB (Recomendável: 16 GB ou mais)',
+      gpu: 'Placa de vídeo dedicada com suporte a DirectX 11 (2 GB VRAM ou superior)',
+      storage: '6 GB de espaço livre (SSD recomendado)'
+    }
+  },
+  {
     id: 'office_25_win',
     keywords: ['microsoft', 'office', 'windows', 'word', 'excel', 'powerpoint', 'outlook', 'access', '2024', 'ltsc'],
     slug: 'office-2024-professional-plus',

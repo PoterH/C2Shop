@@ -27,6 +27,7 @@ const galleryImages: Record<string, string> = {
 "/images/products/windows_11_pro-card-64-20261112.webp": "/images/product-gallery/windows_11_pro-card-64-20261112.webp",
 "/images/products/windows_10_pro-card-65-20261112.webp": "/images/product-gallery/windows_10_pro-card-65-20261112.webp",
 "/images/products/tekla_2026-card-66-20261112.webp": "/images/product-gallery/tekla_2026-card-66-20261112.webp",
+"/images/products/sap2000-ultimate-26.webp": "/images/product-gallery/sap2000-ultimate-26-framed.webp",
 "/images/products/vectric_aspire_12_5-card-67-20261112.webp": "/images/product-gallery/vectric_aspire_12_5-card-67-20261112.webp",
 "/images/products/geo5_2024_win-card-68-20261112.webp": "/images/product-gallery/geo5_2024_win-card-68-20261112.webp",
 "/images/products/zwcad_2026-card-69-20261112.webp": "/images/product-gallery/zwcad_2026-card-69-20261112.webp",

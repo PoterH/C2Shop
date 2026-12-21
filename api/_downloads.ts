@@ -104,6 +104,7 @@ export const DOWNLOAD_LINKS: Record<string, string> = {
   'vray-7-windows': 'https://drive.google.com/drive/folders/1oU7RB6E5oFpYYK0AyQnEUPci86s8KU6Z?usp=sharing',
   'chaos-enscape-windows': 'https://drive.google.com/drive/folders/1FRBop92N38AL7oZFf_F7ONMN1oHHxQM3?usp=drive_link',
   'tekla-structures-2026': 'https://drive.google.com/drive/folders/1WJ1RpvDdJfyXreqqZZTL0kW2WS415z3J?usp=drive_link',
+  'sap2000-ultimate-26': 'https://drive.google.com/drive/folders/1Y19YWfBBAXN9ToIxCOckOZuWO8l7zxeY?usp=drive_link',
   'rhinoceros-8': 'https://drive.google.com/drive/folders/12KF14NgmBt85gFu31vfbg5gVWcTpNSZu?usp=drive_link',
   'exocad-dentalcad-31-rijeka': 'https://drive.google.com/drive/folders/1dHqvXECpoZPkFxgjjqZRBiB6WgfKLBY1?usp=drive_link',
   'civil-3d-2027': 'https://drive.google.com/drive/folders/1cpEkXZexH0a3cTv0auL2dr2v2-FcyOfh?usp=drive_link',

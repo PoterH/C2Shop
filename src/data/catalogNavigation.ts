@@ -120,6 +120,7 @@ export const CATALOG_SECTIONS = [
           "cypecad-2026",
           "solidworks-2026",
           "tekla-structures-2026",
+          "sap2000-ultimate-26",
           "vray-7-windows",
           "chaos-enscape-windows",
           "altoqi-visus-2026",
