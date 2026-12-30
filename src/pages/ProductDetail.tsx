@@ -468,7 +468,7 @@ const ProductDetailContent: React.FC = () => {
     '@context': 'https://schema.org/',
     '@type': 'Product',
     name: product.name,
-    description: product.description,
+    description: localize(product.description),
     sku: product.mpn || '001N1-WW8644-T480',
     gtin13: product.ean13 || '8388917939753',
     brand: {
@@ -508,43 +508,43 @@ const ProductDetailContent: React.FC = () => {
       id: idx,
       type: 'image' as const,
       imageUrl: imgUrl,
-      label: idx === 0 ? 'Capa Principal' : `Foto ${idx + 1}`,
+      label: idx === 0 ? t('thumb_cover') : `${t('thumb_photo')} ${idx + 1}`,
       badge:
         idx === 0
-          ? selectedLicenseOption?.year || 'CAPA'
-          : `FOTO ${idx + 1}`,
+          ? selectedLicenseOption?.year || localize('CAPA')
+          : `${t('thumb_photo').toUpperCase()} ${idx + 1}`,
     })),
     {
       id: 100,
       type: 'video' as const,
       imageUrl: undefined,
-      label: 'Vídeo Tutorial',
+      label: localize('Vídeo Tutorial'),
       badge: t('thumb_video'),
     },
     {
       id: 101,
       type: 'email' as const,
       imageUrl: undefined,
-      label: 'Envio por E-mail',
+      label: localize('Envio por E-mail'),
       badge: t('thumb_email'),
     },
     {
       id: 102,
       type: 'warranty' as const,
       imageUrl: undefined,
-      label: product.id === 'autodesk_all_apps' ? 'Conta Privada Autodesk' : 'Software Vitalício',
-      badge: product.id === 'autodesk_all_apps' ? 'CONTA' : t('thumb_lifetime'),
+      label: localize(product.id === 'autodesk_all_apps' ? 'Conta Privada Autodesk' : 'Software Vitalício'),
+      badge: product.id === 'autodesk_all_apps' ? localize('CONTA') : t('thumb_lifetime'),
     },
   ];
 
   const activeThumb = thumbnails[activeThumbIndex] || thumbnails[0];
   const tutorialVideoId = getTutorialVideoId(product.id, selectedPlatform);
-  const tutorialTitle = `Tutorial de instalação ${product.name}${hasPlatformYearMatrix ? ` (${selectedPlatform})` : ''}`;
+  const tutorialTitle = `${localize('Tutorial de instalação')} ${product.name}${hasPlatformYearMatrix ? ` (${selectedPlatform})` : ''}`;
 
   return (
     <div className="pt-28 pb-20 bg-white min-h-screen text-left font-sans">
       {/* Inject Schema Markup */}
-      <script type="application/ld+json">{localize(JSON.stringify(schemaMarkup))}</script>
+      <script type="application/ld+json">{JSON.stringify(schemaMarkup)}</script>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Breadcrumb + Top Rating Strip */}

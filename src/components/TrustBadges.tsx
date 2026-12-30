@@ -112,11 +112,12 @@ export const TrustGuaranteesPill: React.FC<{
   className?: string;
 }> = ({ onOpenModal, className = '' }) => {
   const { t } = useLanguage();
+  const text = useText();
   return (
     <div
       onClick={onOpenModal}
       className={`trust-benefits inline-flex flex-col sm:flex-row items-start sm:items-center bg-slate-50/80 rounded-2xl px-4 py-3 shadow-sm transition-all cursor-pointer group gap-3 sm:gap-3.5 ${className}`}
-      title="Ver garantias de compra segura"
+      title={text("Ver garantias de compra segura")}
     >
       {/* Uso Vitalício */}
       <div className="flex items-center gap-2 sm:gap-2.5 sm:pr-3.5 lg:pr-4.5 sm:border-r border-slate-200">

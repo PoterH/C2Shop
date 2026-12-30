@@ -1,3 +1,4 @@
+import { useText } from '../hooks/useText';
 const methods = [
   { name: 'American Express', file: 'amex.png', heightClass: 'h-8 sm:h-9' },
   { name: 'Visa', file: 'visa.png', heightClass: 'h-5 sm:h-6' },
@@ -8,14 +9,15 @@ const methods = [
 ];
 
 export function PaymentMethods() {
+  const text = useText();
   return (
     <div className="flex flex-wrap items-center justify-start sm:justify-end gap-4 sm:gap-5">
       {methods.map(method => (
         <img
           key={method.file}
           src={`/images/payments/${method.file}`}
-          alt={method.name}
-          title={method.name}
+          alt={text(method.name)}
+          title={text(method.name)}
           className={`${method.heightClass} w-auto object-contain select-none`}
           decoding="async"
         />
